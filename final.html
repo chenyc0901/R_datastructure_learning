@@ -571,7 +571,7 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
 .lv,.big,.rank,.ch-h h2,.hero h1,.brand h1,.mission h2,.card h3,.boss h3{font-weight:700}
 </style>
 <!-- 亮色／暗色切換與對比修正 -->
-<script src="tour/theme.js?v=9"></script>
+<script src="tour/theme.js?v=10"></script>
 </head>
 <body>
 
@@ -610,7 +610,7 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
       <h1>R 寶的期末專題：Kaggle 資料分析報告</h1>
     </div>
     <p>前面十個單元學的東西，最後要用在一份你自己選的資料上。到 <a href="https://www.kaggle.com/datasets" target="_blank" rel="noopener">Kaggle</a> 選一份資料，在 Google Colab 用 R 完成一份完整的分析，然後上台口頭報告。這一頁說明怎麼選資料、有哪些推薦的資料集、報告時一定要完成哪些任務，以及上台前的自我檢查。做法和上一章的鐵達尼號完全一樣，只是這一次題目由你決定。</p>
-    <div class="meta"><span class="pill">9 份推薦資料集</span><span class="pill">8 個必做任務</span><span class="pill">工具：Colab 的 <b>R</b> + AI</span></div>
+    <div class="meta"><span class="pill">15 份推薦資料集</span><span class="pill">8 個必做任務</span><span class="pill">工具：Colab 的 <b>R</b> + AI</span></div>
     <div class="dlrow">
       <a class="primary" href="https://www.kaggle.com/datasets" target="_blank" rel="noopener">🔎 到 Kaggle 找資料集</a>
       <a href="colab.html">↩ 複習：AI × Colab 的完整流程</a>
@@ -714,7 +714,7 @@ glimpse(df)</pre></div>
 
   <h3><span class="tag">2-3</span>自己找資料集的條件</h3>
   <div class="vs">
-    <div class="yes"><b>✓ 適合</b><p>表格資料，一個 CSV 檔就能分析</p><p>大約 300 到 10,000 列，10 到 30 欄以內</p><p>同時有數值欄位和類別欄位</p><p>說明頁有寫每一欄的意思</p><p>你對這個主題有興趣，能提出想知道的問題</p></div>
+    <div class="yes"><b>✓ 適合</b><p>表格資料，一個 CSV 檔就能分析</p><p>大約 300 到 20,000 列，10 到 30 欄以內</p><p>同時有數值欄位和類別欄位</p><p>說明頁有寫每一欄的意思</p><p>你對這個主題有興趣，能提出想知道的問題</p></div>
     <div class="no"><b>✗ 不適合</b><p>影像、聲音、長篇文字的資料</p><p>幾十萬列以上，或要合併很多個檔案</p><p>沒有欄位說明，或看不出資料怎麼來的</p><p>課堂上已經做過的鐵達尼號</p><p>含有可以辨識個人身分的資料</p></div>
   </div>
   <div class="note"><b>自己找資料集的同學</b>請先把資料集的網址給老師確認，再開始做。</div>
@@ -722,8 +722,8 @@ glimpse(df)</pre></div>
 
 <!-- ============ 03 ============ -->
 <section class="ch" id="f3">
-  <div class="ch-h"><span class="num">03</span><h2>推薦的資料集<small>九份，都適合用這學期學的方法分析</small></h2></div>
-  <p>下面九份資料集都是一個 CSV 檔就能分析的表格資料。每一張卡片列出資料的大小、可以問的問題，還有<b>清理時會遇到的陷阱</b>：這些陷阱正是任務 3 要你處理的事。列數和欄位是 2026 年 12 月整理的，資料集可能更新，請以你下載到的檔案為準。</p>
+  <div class="ch-h"><span class="num">03</span><h2>推薦的資料集<small>十五份，都適合用這學期學的方法分析</small></h2></div>
+  <p>下面十五份資料集都是一個 CSV 檔就能分析的表格資料。每一張卡片列出資料的大小、可以問的問題，還有<b>清理時會遇到的陷阱</b>：這些陷阱正是任務 3 要你處理的事。列數和欄位是 2026 年 12 月整理的，資料集可能更新，請以你下載到的檔案為準。</p>
   <div class="wbox" id="dsBox">
     <div class="wbox-h">📚 資料集清單 <small id="dsCount"></small></div>
     <div class="wbox-b">
@@ -815,6 +815,30 @@ glimpse(df)</pre></div>
       what: '800 隻寶可夢的屬性、HP、攻擊、防禦、特攻、特防、速度、世代，以及是不是傳說寶可夢。',
       q: ['傳說寶可夢的能力總和比一般的高多少？', '攻擊和防禦是什麼關係？', '哪一種屬性的速度最快？各世代的能力值有變化嗎？'],
       trap: 'Type 2 有將近一半是空的：那是只有一種屬性的寶可夢，不是資料錯誤。欄位名稱有空格、句點和 #。另外，這是全部的寶可夢而不是抽樣，報告時要想一想：這時候 p 值代表什麼？' },
+    { n: 'Hepatitis C Prediction Dataset', zh: 'C 型肝炎與檢驗數值', u: 'fedesoriano/hepatitis-c-dataset', by: 'fedesoriano', tag: '醫療與健康', lv: '中等', size: '615 列 · 14 欄',
+      what: '捐血者和 C 型肝炎病人的檢驗數值：白蛋白（ALB）、ALP、ALT、AST、膽紅素（BIL）、膽鹼酯酶（CHE）、膽固醇、肌酸酐、GGT、總蛋白，加上年齡、性別和診斷分類。都是臨床生化會學到的項目。',
+      q: ['捐血者和肝炎病人的 AST、ALT 差多少？', '從肝炎、纖維化到肝硬化，白蛋白和膽鹼酯酶怎麼變化？', '哪一個檢驗項目最能區分病人和捐血者？'],
+      trap: 'ALB、ALP、ALT、CHOL、PROT 有缺值。Category 是 "0=Blood Donor"、"1=Hepatitis" 這樣的文字，要自己整理成類別；各組人數差很多，捐血者占絕大多數。第一欄是沒有名字的流水號，用不到。' },
+    { n: 'Indian Liver Patient Records', zh: '肝病病人的肝功能檢驗', u: 'uciml/indian-liver-patient-records', by: 'UCI Machine Learning', tag: '醫療與健康', lv: '入門', size: '583 列 · 11 欄',
+      what: '印度 Andhra Pradesh 收集的 416 位肝病病人和 167 位非肝病者：年齡、性別、總膽紅素、直接膽紅素、ALP、ALT、AST、總蛋白、白蛋白、白蛋白球蛋白比值。',
+      q: ['肝病和非肝病的人，膽紅素和轉胺酶差多少？', '總膽紅素和直接膽紅素是什麼關係？', '男性和女性的檢驗數值有差別嗎？'],
+      trap: '分組的欄位叫做 Dataset，用 1 和 2 代表有沒有肝病，要先改成看得懂的類別。白蛋白球蛋白比值有幾個缺值。酵素的數值嚴重右偏，少數人非常高，要考慮取 log 或用無母數檢定。' },
+    { n: 'Cirrhosis Prediction Dataset', zh: '原發性膽汁性肝硬化', u: 'fedesoriano/cirrhosis-prediction-dataset', by: 'fedesoriano', tag: '醫療與健康', lv: '挑戰', size: '418 列 · 20 欄',
+      what: 'Mayo Clinic 在 1974 到 1984 年進行的原發性膽汁性肝硬化臨床試驗：用藥組別、年齡、性別、腹水、肝腫大、膽紅素、膽固醇、白蛋白、凝血酶原時間、組織學分期，以及追蹤的天數和結果。',
+      q: ['不同分期的病人，膽紅素和白蛋白差多少？', '用藥組和安慰劑組的檢驗數值，一開始相近嗎？', '有腹水和沒有腹水的病人，白蛋白差多少？'],
+      trap: '年齡的單位是「天」，要除以 365.25 換成歲。後面一百多位病人沒有參加隨機分組，Drug 和好幾個欄位都是缺值，要決定怎麼處理。Status 有三種結果，這是存活資料，這學期學的方法只能做其中一部分，要在限制裡說明。' },
+    { n: 'Body Fat Prediction Dataset', zh: '體脂率與身體圍度', u: 'fedesoriano/body-fat-prediction-dataset', by: 'fedesoriano', tag: '生活', lv: '入門', size: '252 列 · 15 欄',
+      what: '252 位男性用水中秤重法測得的體脂率，以及年齡、體重、身高和十個部位的圍度（頸、胸、腹、臀、大腿、膝、踝、二頭肌、前臂、手腕）。',
+      q: ['哪一個部位的圍度和體脂率最相關？', '只用腹圍可以把體脂率預測得多準？', '年齡和體脂率有關係嗎？'],
+      trap: '體重是磅、身高是英吋，圍度是公分，報告時要換算或說明單位。資料裡有一兩筆不合理的值（例如身高明顯過矮），畫圖就會看到，要說明怎麼處理。全部是男性，結論不能推到女性。' },
+    { n: 'Red Wine Quality', zh: '紅酒的化學成分與品質', u: 'uciml/red-wine-quality-cortez-et-al-2009', by: 'UCI Machine Learning', tag: '趣味', lv: '入門', size: '1,599 列 · 12 欄',
+      what: '葡萄牙 Vinho Verde 紅酒的 11 項理化檢驗：酸度、殘糖、氯化物、二氧化硫、密度、pH、硫酸鹽、酒精濃度，以及品酒師給的品質分數。',
+      q: ['酒精濃度和品質分數是什麼關係？', '高分和低分的酒，揮發性酸度差多少？', '哪幾項成分彼此高度相關？為什麼？'],
+      trap: '沒有缺值。品質分數是 3 到 8 的整數，而且大部分集中在 5 和 6：它是順序尺度，不適合直接當連續數值。可以分成高、低兩組再比較，並說明你怎麼分。' },
+    { n: 'Video Game Sales', zh: '電玩遊戲銷售量', u: 'gregorut/videogamesales', by: 'GregorySmith', tag: '趣味', lv: '中等', size: '約 16,600 列 · 11 欄',
+      what: '全球銷售超過十萬套的遊戲：名稱、平台、發行年份、類型、發行商，以及北美、歐洲、日本、其他地區和全球的銷售量（百萬套）。',
+      q: ['哪一種類型的遊戲賣得最好？在日本和北美一樣嗎？', '各年份發行的遊戲數量和銷售量怎麼變化？', '不同平台的銷售量分布有什麼差別？'],
+      trap: 'Year 的缺值寫成文字 "N/A"，會讓整欄被讀成文字。欄位 NA_Sales 的 NA 是北美（North America），不是缺值。銷售量極度右偏，少數遊戲賣得非常多。列數比其他資料集多，但只有一個檔案，Colab 處理起來沒有問題。' },
   ];
   const grid = $('#dsGrid'), fil = $('#dsFilter'), cnt = $('#dsCount');
   if (grid) {
@@ -884,7 +908,7 @@ glimpse(df)</pre></div>
 })();
 </script>
 <!-- 語音導覽：引擎 + 這一頁的講稿 -->
-<script src="tour/voice-tour.js?v=9"></script>
-<script src="tour/final.js?v=9"></script>
+<script src="tour/voice-tour.js?v=10"></script>
+<script src="tour/final.js?v=10"></script>
 </body>
 </html>
