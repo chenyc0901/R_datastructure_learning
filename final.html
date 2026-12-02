@@ -571,7 +571,7 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
 .lv,.big,.rank,.ch-h h2,.hero h1,.brand h1,.mission h2,.card h3,.boss h3{font-weight:700}
 </style>
 <!-- 亮色／暗色切換與對比修正 -->
-<script src="tour/theme.js?v=8"></script>
+<script src="tour/theme.js?v=9"></script>
 </head>
 <body>
 
@@ -610,7 +610,7 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
       <h1>R 寶的期末專題：Kaggle 資料分析報告</h1>
     </div>
     <p>前面十個單元學的東西，最後要用在一份你自己選的資料上。到 <a href="https://www.kaggle.com/datasets" target="_blank" rel="noopener">Kaggle</a> 選一份資料，在 Google Colab 用 R 完成一份完整的分析，然後上台口頭報告。這一頁說明怎麼選資料、有哪些推薦的資料集、報告時一定要完成哪些任務，以及上台前的自我檢查。做法和上一章的鐵達尼號完全一樣，只是這一次題目由你決定。</p>
-    <div class="meta"><span class="pill">9 份推薦資料集</span><span class="pill">8 個必做任務 · 3 個現場任務</span><span class="pill">工具：Colab 的 <b>R</b> + AI</span></div>
+    <div class="meta"><span class="pill">9 份推薦資料集</span><span class="pill">8 個必做任務</span><span class="pill">工具：Colab 的 <b>R</b> + AI</span></div>
     <div class="dlrow">
       <a class="primary" href="https://www.kaggle.com/datasets" target="_blank" rel="noopener">🔎 到 Kaggle 找資料集</a>
       <a href="colab.html">↩ 複習：AI × Colab 的完整流程</a>
@@ -627,9 +627,7 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
       <li><a href="#f2"><span class="n">02</span>Kaggle 怎麼用</a></li>
       <li><a href="#f3"><span class="n">03</span>推薦的資料集</a></li>
       <li><a href="#f4"><span class="n">04</span>報告的必做任務</a></li>
-      <li><a href="#f5"><span class="n">05</span>現場任務與加分</a></li>
-      <li><a href="#f6"><span class="n">06</span>報告怎麼安排</a></li>
-      <li><a href="#f7"><span class="n">07</span>上台前自我檢查</a></li>
+      <li><a href="#f7"><span class="n">05</span>上台前自我檢查</a></li>
     </ol>
   </nav>
 
@@ -667,16 +665,43 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
   <div class="ch-h"><span class="num">02</span><h2>Kaggle 怎麼用<small>找資料、看說明、下載、讀進 Colab</small></h2></div>
   <p><b>Kaggle</b> 是全世界最大的資料科學社群網站之一，任何人都可以上傳資料集、分享分析的 notebook、參加比賽。對我們來說，它是一個很大的公開資料庫：每一份資料集都有說明頁、欄位介紹，還有其他人做過的分析可以參考。</p>
 
-  <h3><span class="tag">2-1</span>下載一份資料集的步驟</h3>
+  <h3><span class="tag">2-1</span>把資料下載到 Colab：用下載連結（建議）</h3>
+  <p>最快的方法是不經過自己的電腦，讓 Colab 直接從 Kaggle 把資料抓下來。下面用「心臟病預測」這份資料集示範，其他資料集的做法完全一樣。</p>
+  <p><b>步驟 1</b>　打開資料集的頁面，先讀 <b>Data Card</b> 的說明，然後按右上角的 <b>Download</b>。</p>
+  <figure class="shot real"><a href="img/final/kaggle-1-page.jpg" target="_blank" rel="noopener"><img src="img/final/kaggle-1-page.jpg" alt="Kaggle 的資料集頁面，右上角的 Download 按鈕用紅框標出。" width="1280" height="668" loading="lazy"></a><figcaption><b>Kaggle 資料集頁面</b>　紅框 ① 是 Download 按鈕。下面的 Data Card 分頁就是資料的說明。</figcaption></figure>
+  <p><b>步驟 2</b>　選單最上面的 <b>Download via</b> 預設是 kagglehub（給 Python 用的）。點開它，改選 <b>cURL</b>。</p>
+  <figure class="shot real"><a href="img/final/kaggle-2-menu.jpg" target="_blank" rel="noopener"><img src="img/final/kaggle-2-menu.jpg" alt="Download 選單打開後，Download via 的選項：kagglehub、Kaggle CLI、cURL、mlcroissant、MCP，cURL 用紅框標出。" width="1280" height="668" loading="lazy"></a><figcaption><b>Download via 的選項</b>　選紅框 ② 的 cURL。</figcaption></figure>
+  <p><b>步驟 3</b>　畫面會出現一段指令，裡面 <code>https://</code> 開頭的那一串就是這份資料的<b>下載連結</b>，把它複製起來。連結的格式是固定的：<code>https://www.kaggle.com/api/v1/datasets/download/作者/資料集名稱</code>，最後兩段和資料集頁面網址的最後兩段相同。</p>
+  <figure class="shot real"><a href="img/final/kaggle-3-curl.jpg" target="_blank" rel="noopener"><img src="img/final/kaggle-3-curl.jpg" alt="選 cURL 之後出現的指令，其中的下載連結用紅框標出。" width="1280" height="668" loading="lazy"></a><figcaption><b>下載連結</b>　紅框 ③ 這一串網址就是要複製的連結（畫面上因為太長而換行，複製時要接成一行）。</figcaption></figure>
+  <p><b>步驟 4</b>　到 Colab 開一個新的筆記本，先確認執行階段是 <b>R</b>（選單「執行階段」→「變更執行階段類型」），做法和上一章相同。</p>
+  <figure class="shot real"><a href="img/final/colab-1-runtime.jpg" target="_blank" rel="noopener"><img src="img/final/colab-1-runtime.jpg" alt="Colab 的「變更執行階段類型」對話框，執行階段類型選 R。" width="1280" height="773" loading="lazy"></a><figcaption><b>Colab：執行階段類型選 R</b></figcaption></figure>
+  <p><b>步驟 5</b>　在第一個儲存格貼上下面的程式，把連結換成你複製的那一個，然後執行。它會把 zip 檔下載到 Colab、解壓縮，再列出目前有哪些檔案。</p>
+  <div class="py"><div class="cell-h"><span class="lab">R · 下載並解壓縮</span><button type="button" class="copy">複製</button></div><pre class="src"><span class="t-com"># 1. 從 Kaggle 下載頁複製來的連結（Download &gt; cURL）</span>
+url &lt;- "https://www.kaggle.com/api/v1/datasets/download/fedesoriano/heart-failure-prediction"
+
+<span class="t-com"># 2. 下載 zip 檔到 Colab，解壓縮，看看裡面有什麼</span>
+download.file(url, "heart.zip", mode = "wb")
+unzip("heart.zip")
+list.files()</pre></div>
+  <p><b>步驟 6</b>　從 <code>list.files()</code> 的輸出找到 CSV 的檔名（每份資料集不一樣，這裡是 <code>heart.csv</code>），再用 <code>read_csv()</code> 讀進來。</p>
+  <div class="py"><div class="cell-h"><span class="lab">R · 讀進資料</span><button type="button" class="copy">複製</button></div><pre class="src"><span class="t-com"># 3. 讀進 R，看資料的結構</span>
+library(tidyverse)
+df &lt;- read_csv("heart.csv")
+glimpse(df)</pre></div>
+  <figure class="shot real"><a href="img/final/colab-2-run.jpg" target="_blank" rel="noopener"><img src="img/final/colab-2-run.jpg" alt="Colab 執行結果：第一格輸出 heart.csv、heart.zip、sample_data；第二格顯示 Rows: 918 Columns: 12。" width="1280" height="773" loading="lazy"></a><figcaption><b>Colab 實際執行的結果</b>　紅框是 <code>list.files()</code> 的輸出，可以看到解壓縮出來的 <code>heart.csv</code>。第二格讀進資料：918 列、12 欄。</figcaption></figure>
+  <figure class="shot real"><a href="img/final/colab-3-files.jpg" target="_blank" rel="noopener"><img src="img/final/colab-3-files.jpg" alt="Colab 左邊的檔案面板列出 heart.csv 和 heart.zip；右邊是 glimpse(df) 的輸出，列出 12 個欄位。" width="1280" height="773" loading="lazy"></a><figcaption><b>檔案面板和 glimpse() 的輸出</b>　點左邊的資料夾圖示，可以看到 heart.csv 已經在 Colab 裡（紅框）。右邊是每一欄的名稱、型態和前幾個值。</figcaption></figure>
+  <div class="note tip"><b>💡 這個方法的好處</b>程式裡留著資料的來源，notebook 重新開啟之後，從第一格執行就會重新下載，不用每次手動上傳，也符合「可以從頭執行到尾」的繳交要求。上面的示範是 2026 年 12 月實際執行的結果，這份公開資料集不需要另外設定 API 金鑰就能下載。</div>
+
+  <h3><span class="tag">2-1b</span>備用方法：下載到電腦，再上傳</h3>
+  <p>如果連結下載失敗（例如資料集要先同意使用條款），就用手動的方法：</p>
   <div class="tblwrap"><table class="cmp nw1">
     <tr><th>步驟</th><th>怎麼做</th></tr>
-    <tr><td><b>1 註冊登入</b></td><td>到 kaggle.com，用 Google 帳號就可以註冊。下載資料需要登入。</td></tr>
-    <tr><td><b>2 先讀說明頁</b></td><td>每份資料集的 <b>Data Card</b> 分頁會說明資料的來源、每一欄的意思。往下可以直接預覽 CSV 的內容和每一欄的分布。</td></tr>
-    <tr><td><b>3 下載</b></td><td>按右上角的 <b>Download</b>，會得到一個 zip 檔，解壓縮之後就是 CSV。</td></tr>
-    <tr><td><b>4 上傳到 Colab</b></td><td>在 Colab 左邊的檔案面板把 CSV 拖進去，或按上傳的按鈕。</td></tr>
-    <tr><td><b>5 讀進 R</b></td><td><code>library(tidyverse)</code>　<code>df &lt;- read_csv("檔名.csv")</code>　<code>glimpse(df)</code></td></tr>
+    <tr><td><b>1 登入 Kaggle</b></td><td>用 Google 帳號就可以註冊。手動下載需要登入。</td></tr>
+    <tr><td><b>2 下載 zip</b></td><td>在 Download 選單按 <b>Download dataset as zip</b>，在自己的電腦解壓縮，得到 CSV。</td></tr>
+    <tr><td><b>3 上傳到 Colab</b></td><td>點 Colab 左邊的資料夾圖示打開檔案面板，把 CSV 拖進去，或按上傳的按鈕。</td></tr>
+    <tr><td><b>4 讀進 R</b></td><td><code>df &lt;- read_csv("檔名.csv")</code></td></tr>
   </table></div>
-  <div class="note warn"><b>⚠ Colab 的檔案會消失</b>Colab 的執行階段中斷之後，上傳的檔案就不見了，下次要重新上傳。請把 CSV 留一份在自己的電腦或雲端硬碟。</div>
+  <div class="note warn"><b>⚠ Colab 的檔案會消失</b>Colab 的執行階段中斷之後，裡面的檔案就不見了。用連結下載的話，重新執行第一格就好；手動上傳的話，下次要重新上傳，所以 CSV 要自己留一份。</div>
 
   <h3><span class="tag">2-2</span>說明頁上要看什麼</h3>
   <div class="tblwrap"><table class="cmp nw1">
@@ -721,54 +746,8 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
 </section>
 
 <!-- ============ 05 ============ -->
-<section class="ch" id="f5">
-  <div class="ch-h"><span class="num">05</span><h2>現場任務與加分<small>證明這份分析是你自己懂的</small></h2></div>
-  <h3><span class="tag">5-1</span>現場任務：報告時當場完成</h3>
-  <p>報告的時候請把 Colab notebook 開著。報告結束後，老師或同學會從下面三種任務裡指定一個，請你<b>當場</b>完成。這些任務不難，只要程式是你自己看懂的，改一兩行就能做到。</p>
-  <div class="tblwrap"><table class="cmp nw1">
-    <tr><th>現場任務</th><th>例子</th><th>在確認什麼</th></tr>
-    <tr><td><b>A 改一張圖</b></td><td>「把這張圖改成依性別分開畫。」「把 y 軸換成另一個欄位。」</td><td>你看得懂自己的 ggplot 程式，知道 <code>aes()</code> 和 <code>facet_wrap()</code> 在做什麼。</td></tr>
-    <tr><td><b>B 換一個分組再算一次</b></td><td>「改成依年齡層分組，再算一次平均。」</td><td>你會用 <code>group_by()</code> 和 <code>summarise()</code>，而且能當場解讀新的結果。</td></tr>
-    <tr><td><b>C 解釋一行程式或一個數字</b></td><td>「這一行 <code>filter()</code> 在做什麼？拿掉會怎樣？」「這個 p 值是什麼意思？」</td><td>你知道每一步為什麼要做，不是整段複製 AI 的回答。</td></tr>
-  </table></div>
-  <div class="note"><b>現場可以用 AI 嗎？</b>可以，但你要說得出 AI 改了什麼、為什麼這樣改。卡住的時候，把你的想法說出來，比沉默好。</div>
-
-  <h3><span class="tag">5-2</span>加分任務：選做</h3>
-  <div class="tblwrap"><table class="cmp nw1">
-    <tr><th>加分任務</th><th>說明</th><th>對應單元</th></tr>
-    <tr><td><b>多變數模型</b></td><td>用線性迴歸 <code>lm()</code> 或 logistic regression <code>glm()</code> 同時考慮兩個以上的變項，並解釋係數。</td><td><a href="colab.html">Colab 實戰 09</a></td></tr>
-    <tr><td><b>多重比較校正</b></td><td>做了三個以上的檢定時，用 <code>p.adjust()</code> 校正 p 值，並說明為什麼需要。</td><td><a href="pvalue.html">p 值教室</a></td></tr>
-    <tr><td><b>發現被混淆的關係</b></td><td>找到一個「整體看是一個方向，分組之後方向相反或消失」的例子，並解釋原因。</td><td>—</td></tr>
-    <tr><td><b>把程式寫成 function</b></td><td>把重複做的事（例如對每一欄畫同一種圖）寫成 function，再用 <code>map()</code> 或 <code>lapply()</code> 套用。</td><td><a href="algo.html">演算法</a>、<a href="apply.html">apply 家族</a></td></tr>
-    <tr><td><b>和別人的分析比較</b></td><td>在 Kaggle 的 Code 分頁找一份別人的分析，指出你同意和不同意的地方。</td><td>—</td></tr>
-  </table></div>
-</section>
-
-<!-- ============ 06 ============ -->
-<section class="ch" id="f6">
-  <div class="ch-h"><span class="num">06</span><h2>報告怎麼安排<small>建議的投影片順序</small></h2></div>
-  <p>下面是建議的順序，每一列大約一到兩張投影片。實際的報告時間依老師公告，時間短就精簡，但八個必做任務都要出現。</p>
-  <div class="tblwrap"><table class="cmp nw1">
-    <tr><th>順序</th><th>內容</th><th>對應任務</th></tr>
-    <tr><td><b>1 開場</b></td><td>題目、組員、一句話說明你想回答的問題。</td><td>2</td></tr>
-    <tr><td><b>2 資料</b></td><td>資料來源、幾列幾欄、重要欄位的意思、資料怎麼收集的。</td><td>1</td></tr>
-    <tr><td><b>3 清理</b></td><td>發現了什麼問題、怎麼處理、處理前後剩幾列。</td><td>3</td></tr>
-    <tr><td><b>4 探索</b></td><td>摘要表和圖。一張投影片只放一張圖，標題直接寫這張圖的結論。</td><td>4、5</td></tr>
-    <tr><td><b>5 檢定</b></td><td>用哪一種檢定、為什麼、結果是什麼、效應有多大。</td><td>6</td></tr>
-    <tr><td><b>6 AI 使用</b></td><td>哪些部分用了 AI、一個 prompt、一個 AI 出錯而你抓到的例子。</td><td>7</td></tr>
-    <tr><td><b>7 結論</b></td><td>回答開場的問題、這份分析的限制、如果有更多時間會做什麼。</td><td>8</td></tr>
-    <tr><td><b>8 現場任務</b></td><td>切到 Colab，當場完成指定的任務。</td><td>現場</td></tr>
-  </table></div>
-  <h3><span class="tag">6-1</span>投影片和圖的建議</h3>
-  <div class="vs">
-    <div class="yes"><b>✓ 建議</b><p>圖的標題寫結論：「吸菸者的醫療費用是不吸菸者的三倍以上」</p><p>座標軸有名稱和單位，字夠大，坐在後面也看得到</p><p>數字取到合理的位數，並寫出人數 n</p><p>程式碼只放最關鍵的幾行，其餘留在 notebook</p></div>
-    <div class="no"><b>✗ 避免</b><p>圖的標題只寫「Boxplot」或欄位名稱</p><p>一張投影片塞四張圖</p><p>整頁貼滿程式碼或 R 的原始輸出</p><p>照著投影片唸，或唸 AI 寫的講稿</p></div>
-  </div>
-</section>
-
-<!-- ============ 07 ============ -->
 <section class="ch" id="f7">
-  <div class="ch-h"><span class="num">07</span><h2>上台前自我檢查<small>十個問題，都答得出來再上台</small></h2></div>
+  <div class="ch-h"><span class="num">05</span><h2>上台前自我檢查<small>十個問題，都答得出來再上台</small></h2></div>
   <div class="tblwrap"><table class="cmp nw1">
     <tr><th></th><th>問自己</th></tr>
     <tr><td><b>1</b></td><td>我能用一句話說出我的研究問題嗎？</td></tr>
@@ -888,6 +867,14 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
     upd();
   }
 
+  /* ---- 複製程式碼 ---- */
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('button.copy'); if (!b) return;
+    const src = b.closest('.py') && b.closest('.py').querySelector('pre'); if (!src) return;
+    let ok = false; try { await navigator.clipboard.writeText(src.innerText); ok = true; } catch (err) {}
+    const old = b.textContent; b.textContent = ok ? '✓ 已複製' : '請手動選取'; setTimeout(() => { b.textContent = old; }, 1600);
+  });
+
   /* ---- 目錄：標出目前的章節 ---- */
   const links = $$('#toc a[href^="#"]'), secs = links.map(a => $(a.getAttribute('href')));
   if ('IntersectionObserver' in window && secs.length) {
@@ -897,7 +884,7 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
 })();
 </script>
 <!-- 語音導覽：引擎 + 這一頁的講稿 -->
-<script src="tour/voice-tour.js?v=8"></script>
-<script src="tour/final.js?v=8"></script>
+<script src="tour/voice-tour.js?v=9"></script>
+<script src="tour/final.js?v=9"></script>
 </body>
 </html>
