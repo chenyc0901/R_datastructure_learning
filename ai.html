@@ -537,6 +537,27 @@ table.nw1 td:first-child{white-space:nowrap}
 .py .colabout .pre-tag{display:block;color:#bdc1c6;font-size:13px;margin-bottom:6px}
 .py .colabout img{display:block;width:100%;height:auto;border-radius:6px}
 .py .figout .pre-tag{display:block;color:#5f6368;font-size:13px;margin-bottom:4px;font-family:var(--f-body)}
+
+/* ---- 08 Transformer / 09 進階 Prompt ---- */
+.att-row{display:flex;flex-wrap:wrap;gap:5px;font-size:18px;align-items:center}
+.att-row .tk{position:relative;border:1px solid var(--line);border-radius:7px;padding:3px 10px;background:var(--bg);color:var(--ink);font:inherit;line-height:1.5;overflow:hidden}
+.att-row .tk i{position:absolute;inset:0;background:var(--violet);opacity:0;transition:opacity .3s;pointer-events:none}
+.att-row .tk b{position:relative;font-weight:inherit}
+.att-row button.tk{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px;border-color:var(--violet)}
+.att-row .tk.cur{outline:2.5px solid var(--violet);outline-offset:1px;font-weight:700}
+.att-row .tk.future{opacity:.38;border-style:dashed}
+.srcb{display:inline-block;min-width:1.5em;text-align:center;font-family:var(--f-code);font-size:12px;font-weight:700;border-radius:5px;padding:0 4px;margin:0 2px;border:1px solid;line-height:1.5}
+.srcb.o{color:var(--teal);background:var(--teal-soft);border-color:var(--teal)}
+.srcb.a{color:var(--rose);background:var(--rose-soft);border-color:var(--rose)}
+.srcb.g{color:var(--accent);background:var(--accent-soft);border-color:var(--accent)}
+table.tech td:nth-child(3){font-size:14px;color:var(--muted)}
+table.cmp td:last-child:has(.srcb){white-space:nowrap}
+.pu-res{border:1.5px solid var(--violet);border-radius:10px;background:var(--violet-soft);padding:12px 14px;font-size:14.5px;white-space:pre-wrap;word-break:break-word;margin-top:12px;min-height:3em;line-height:1.7}
+.pu-res .pu-b{display:block;border-left:3px solid var(--violet);padding-left:8px;margin:2px 0}
+.pu-res .pu-l{display:block}
+.pu-res .pu-t{color:var(--muted);font-family:var(--f-code);font-size:13px}
+.srclist{font-size:14.5px;padding-left:1.2em}
+.srclist li{margin:4px 0;word-break:break-word}
 </style>
 <style id="clarity">
 /* PingFang / JhengHei are hinted for screens and read sharper than the web-loaded Noto subset */
@@ -585,7 +606,7 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
       <h1>R 寶的 AI 入門</h1>
     </div>
     <p>現在寫程式、查資料、寫報告，幾乎都有 AI 可以幫忙。但 AI 到底是什麼？現在的 AI 是怎麼一步一步發展出來的？為什麼它有時候會很有自信地說錯話？在資料分析裡，哪些事可以交給它、哪些事一定要自己來？這一章不寫程式，先把這些觀念弄清楚；下一章再到 Google Colab 實際用 AI 分析鐵達尼號的資料。</p>
-    <div class="meta"><span class="pill">7 節 · 3 個互動動畫 · 1 個小測驗</span><span class="pill">這一章<b>不用寫程式</b></span><span class="pill">下一章：<a href="colab.html">AI × Colab 實戰</a></span></div>
+    <div class="meta"><span class="pill">9 節 · 5 個互動動畫 · 1 個小測驗</span><span class="pill">這一章<b>不用寫程式</b></span><span class="pill">下一章：<a href="colab.html">AI × Colab 實戰</a></span></div>
   </div>
 </header>
 
@@ -600,7 +621,9 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
       <li><a href="#a5"><span class="n">05</span>AI 在資料分析的角色</a></li>
       <li><a href="#a6"><span class="n">06</span>風險與使用規範</a></li>
       <li><a href="#a7"><span class="n">07</span>Prompt 怎麼下</a></li>
-      <li><a href="#a8"><span class="n">08</span>小測驗</a></li>
+      <li><a href="#at"><span class="n">08</span>Transformer 原理</a></li>
+      <li><a href="#ap"><span class="n">09</span>進階 Prompt 技巧</a></li>
+      <li><a href="#a8"><span class="n">10</span>小測驗</a></li>
       <li><a href="colab.html"><span class="n">→</span>下一單元：AI × Colab 實戰 ↗</a></li>
     </ol>
   </nav>
@@ -799,6 +822,7 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
     <div class="yes"><b>✓ 擅長</b><p>寫程式、解釋程式、找錯誤原因</p><p>解釋觀念、換句話說、翻譯</p><p>整理、摘要、改寫文字</p><p>提供分析方向和可能的做法</p></div>
     <div class="no"><b>✗ 要小心</b><p>精確計算：它是「猜」數字，不是「算」數字</p><p>最新消息、冷門知識：可能沒讀過或已過時</p><p>引用文獻：可能編出不存在的論文</p><p>你的資料：它沒看過，除非你給它，而且可能誤解</p></div>
   </div>
+  <div class="note link"><b>➡ 想知道它怎麼算出機率？</b>第 8 節〈<a href="#at">Transformer：語言模型的引擎</a>〉會拆開來看裡面的四個零件。</div>
   <div class="note tip"><b>🔑 資料分析的黃金守則</b><b style="display:inline">讓 AI 寫程式，讓程式算數字。</b>不要叫 AI「直接告訴我平均是多少」，而是請它寫程式，你執行程式得到真正的結果。現在很多 AI 工具（包括 Colab 的 Gemini）可以自己執行程式，這比只靠「猜」可靠得多，但結果一樣要你自己看過。</div>
 </section>
 
@@ -920,11 +944,193 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
       <text x="380" y="106" font-size="12.5" text-anchor="middle" fill="var(--muted)">不對就再來一輪：把錯誤訊息或不合理的結果告訴 AI</text>
     </svg>
   </figure>
+  <div class="note link"><b>➡ 想學更多？</b>第 9 節〈<a href="#ap">進階 Prompt 技巧</a>〉整理了 OpenAI、Anthropic、Google 三家官方文件對最新模型的建議。</div>
 </section>
 
-<!-- ============ 08 ============ -->
+<!-- ============ 08 Transformer ============ -->
+<section class="ch" id="at">
+  <div class="ch-h"><span class="num">08</span><h2>Transformer：語言模型的引擎<small>每個字都去「注意」前面的字</small></h2></div>
+  <p>第 4 節說，大型語言模型做的事是「根據前面的文字，預測下一個 token」。那它到底是怎麼<b>算出</b>每個候選字的機率？答案是一種叫做 <b>Transformer</b> 的神經網路架構，2017 年由 Google 的研究團隊在論文〈Attention Is All You Need〉提出。GPT 這個名字的最後一個字母 T，就是 Transformer（Generative Pre-trained Transformer）。這一節不用數學，只看它的四個零件。</p>
+
+  <h3><span class="tag">8-1</span>整體流程：五個步驟，一直重複</h3>
+  <figure class="svgfig">
+    <svg viewBox="0 0 760 232" role="img" aria-label="Transformer 產生文字的五個步驟">
+      <defs><marker id="arT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <g font-size="13" text-anchor="middle" fill="var(--ink)">
+        <rect x="6" y="24" width="132" height="124" rx="12" fill="var(--sunk)" stroke="var(--line)"/>
+        <text x="72" y="48" font-size="15" font-weight="700">① 切成 token</text>
+        <text x="72" y="76">「血糖」「太」「高」</text><text x="72" y="98" fill="var(--muted)">文字變成</text><text x="72" y="116" fill="var(--muted)">一塊一塊的字塊</text>
+
+        <rect x="160" y="24" width="132" height="124" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="226" y="48" font-size="15" font-weight="700" fill="var(--accent)">② 變成向量</text>
+        <text x="226" y="76">每個 token 換成</text><text x="226" y="94">一長串數字</text><text x="226" y="116" fill="var(--muted)">再加上「位置」資訊</text>
+
+        <rect x="314" y="10" width="150" height="152" rx="12" fill="var(--violet-soft)" stroke="var(--violet)"/>
+        <text x="389" y="34" font-size="15" font-weight="700" fill="var(--violet)">③ Transformer 層</text>
+        <rect x="328" y="46" width="122" height="38" rx="8" fill="var(--panel)" stroke="var(--violet)"/><text x="389" y="70" font-weight="700">注意力</text>
+        <rect x="328" y="94" width="122" height="38" rx="8" fill="var(--panel)" stroke="var(--violet)"/><text x="389" y="118" font-weight="700">前饋網路</text>
+        <text x="389" y="152" fill="var(--muted)">這一組重複疊很多層</text>
+
+        <rect x="486" y="24" width="132" height="124" rx="12" fill="var(--teal-soft)" stroke="var(--teal)"/>
+        <text x="552" y="48" font-size="15" font-weight="700" fill="var(--teal)">④ 算出機率</text>
+        <text x="552" y="76">每一個候選 token</text><text x="552" y="94">各有一個機率</text><text x="552" y="116" fill="var(--muted)">全部加起來是 100%</text>
+
+        <rect x="640" y="24" width="114" height="124" rx="12" fill="var(--amber-soft)" stroke="var(--amber)"/>
+        <text x="697" y="48" font-size="15" font-weight="700" fill="var(--amber)">⑤ 抽一個</text>
+        <text x="697" y="76">依機率和溫度</text><text x="697" y="94">選出下一個</text><text x="697" y="116" fill="var(--muted)">token</text>
+      </g>
+      <line x1="140" y1="86" x2="156" y2="86" stroke="var(--muted)" stroke-width="2" marker-end="url(#arT)"/>
+      <line x1="294" y1="86" x2="310" y2="86" stroke="var(--muted)" stroke-width="2" marker-end="url(#arT)"/>
+      <line x1="466" y1="86" x2="482" y2="86" stroke="var(--muted)" stroke-width="2" marker-end="url(#arT)"/>
+      <line x1="620" y1="86" x2="636" y2="86" stroke="var(--muted)" stroke-width="2" marker-end="url(#arT)"/>
+      <path d="M697 152 Q697 204 380 204 Q72 204 72 154" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arT)"/>
+      <text x="380" y="224" font-size="13" text-anchor="middle" fill="var(--muted)">把新的 token 接到句子後面，整個流程再跑一次；所以回答是一個字塊一個字塊冒出來的</text>
+    </svg>
+  </figure>
+
+  <h3><span class="tag">8-2</span>零件一：嵌入（embedding）──把字變成數字</h3>
+  <p>電腦只會算數字，所以每個 token 會先換成一長串數字，叫做<b>向量</b>（實際的模型裡，一個 token 是幾百到幾千個數字）。這些數字是訓練出來的，結果很有意思：<b>意思相近的字，向量也會很接近</b>。把它想成一張地圖，每個字在地圖上有一個座標：</p>
+  <figure class="svgfig">
+    <svg viewBox="0 0 760 230" role="img" aria-label="意思相近的詞在向量空間中聚在一起的示意圖">
+      <rect x="20" y="10" width="720" height="190" rx="10" fill="var(--bg)" stroke="var(--line)"/>
+      <g font-size="14" fill="var(--ink)">
+        <ellipse cx="170" cy="78" rx="118" ry="52" fill="var(--teal-soft)" stroke="var(--teal)" stroke-dasharray="4 4"/>
+        <circle cx="112" cy="70" r="5" fill="var(--teal)"/><text x="122" y="75">血糖</text>
+        <circle cx="186" cy="52" r="5" fill="var(--teal)"/><text x="196" y="57">胰島素</text>
+        <circle cx="160" cy="102" r="5" fill="var(--teal)"/><text x="170" y="107">糖尿病</text>
+        <ellipse cx="560" cy="70" rx="118" ry="46" fill="var(--violet-soft)" stroke="var(--violet)" stroke-dasharray="4 4"/>
+        <circle cx="492" cy="64" r="5" fill="var(--violet)"/><text x="502" y="69">平均數</text>
+        <circle cx="584" cy="50" r="5" fill="var(--violet)"/><text x="594" y="55">標準差</text>
+        <circle cx="548" cy="92" r="5" fill="var(--violet)"/><text x="558" y="97">中位數</text>
+        <ellipse cx="370" cy="154" rx="96" ry="34" fill="var(--amber-soft)" stroke="var(--amber)" stroke-dasharray="4 4"/>
+        <circle cx="322" cy="152" r="5" fill="var(--amber)"/><text x="332" y="157">貓</text>
+        <circle cx="384" cy="144" r="5" fill="var(--amber)"/><text x="394" y="149">狗</text>
+        <circle cx="408" cy="168" r="5" fill="var(--amber)"/><text x="418" y="173">兔子</text>
+      </g>
+      <text x="380" y="222" font-size="13" text-anchor="middle" fill="var(--muted)">示意圖：真正的向量有上千個維度，這裡壓成平面，位置是為了說明而畫的</text>
+    </svg>
+  </figure>
+  <p>另外還要加上<b>位置資訊</b>。Transformer 是同時看所有 token 的，如果不告訴它順序，「狗咬人」和「人咬狗」在它眼中會是同一包字。所以每個 token 的向量裡，還會混入「我是第幾個」的訊號。</p>
+
+  <h3><span class="tag">8-3</span>零件二：自注意力（self-attention）──每個字去問前面的字</h3>
+  <p>一個字的意思，要看上下文才知道。「他」是誰？「高」是什麼東西高？<b>注意力</b>機制讓每個 token 回頭看前面所有的 token，決定「要從誰那裡拿多少資訊」，再把拿到的資訊混進自己的向量。點點看下面有底線的字：</p>
+  <div class="wbox" id="attBox">
+    <div class="wbox-h">🔦 這個字在注意誰？ <small>示範用的數字，不是真實模型的輸出</small></div>
+    <div class="wbox-b">
+      <div class="att-row" id="attRow" aria-label="句子，點選有底線的字"></div>
+      <div class="bars" id="attBars" style="margin-top:12px"></div>
+      <div class="wmsg2" id="attMsg"></div>
+    </div>
+  </div>
+  <p>可以把它想成「提問和配對」：每個 token 提出一個問題（例如「他」問：前面有誰是人？），前面每個 token 身上都有一張標籤（「病人」的標籤寫著：我是人、是這句話的主角）。問題和標籤越合，分數越高；分數換算成<b>加起來等於 100% 的權重</b>，再依權重把大家的資訊混合起來。這些問題和標籤怎麼產生，都是訓練時學到的，沒有人手動規定。</p>
+  <div class="note"><b>兩個重點</b>① <b>只能往前看</b>：GPT 這類模型在產生文字時，每個 token 只能注意自己和它前面的 token，後面的字還沒寫出來，看不到。<br>② <b>多頭注意力</b>：同一層裡有很多組注意力同時在運作，每一組關心的關係可以不同，例如有的看「代名詞指的是誰」，有的看「形容詞在形容誰」，最後再把結果合併。</div>
+
+  <h3><span class="tag">8-4</span>零件三和四：前饋網路，然後疊很多層</h3>
+  <p>注意力負責「從別的字蒐集資訊」，接著<b>前饋網路</b>（feed-forward network）負責「消化」：它對每個 token 的向量各自再做一次運算，把蒐集到的資訊加工成更有用的表示。<b>注意力＋前饋網路</b>算一層，現代的大型語言模型會把這樣的層疊上幾十層甚至更多。每經過一層，每個 token 的向量就更了解整段文字一點；最後一層的輸出，會換算成「下一個 token 是每個候選字的機率」，也就是第 4 節看到的那張長條圖。</p>
+  <p>這些層裡面所有可以調整的數字，合起來就是模型的<b>參數</b>，數量從幾十億到上千億以上。第 3 節說的「訓練」，就是讓模型讀大量文字、一次次預測下一個 token，猜錯了就微調這些參數。</p>
+
+  <h3><span class="tag">8-5</span>為什麼是 Transformer 勝出？</h3>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th></th><th>以前的做法（RNN）</th><th>Transformer</th></tr>
+    <tr><td><b>怎麼讀</b></td><td>一個字接一個字，照順序讀</td><td>所有 token 同時處理，可以大量平行運算，正好適合 GPU</td></tr>
+    <tr><td><b>距離很遠的字</b></td><td>訊息要一站一站傳過去，句子一長就容易忘</td><td>任何兩個 token 都能直接透過注意力連起來</td></tr>
+    <tr><td><b>放大規模</b></td><td>很難訓練得很大</td><td>資料、參數、算力一起放大，表現持續變好</td></tr>
+  </table></div>
+  <p>同樣的架構後來也用在文字以外的資料：影像、語音，甚至蛋白質。預測蛋白質結構的 AlphaFold 2，核心也大量使用注意力機制。</p>
+
+  <h3><span class="tag">8-6</span>懂了原理，很多現象就說得通</h3>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th>你觀察到的現象</th><th>原理上的原因</th></tr>
+    <tr><td>一次能讀的內容有上限</td><td>每個 token 都要和前面所有 token 算注意力，文字越長，運算量增加得越快，所以上下文長度有限。</td></tr>
+    <tr><td>對話很長之後，它開始漏掉前面講過的事</td><td>簡化地說：注意力的權重加起來固定是 100%，內容越多，每一段能分到的就越少。</td></tr>
+    <tr><td>很有自信地說錯（幻覺）</td><td>最後一步是「依機率選字」，不是查資料庫；機率高的字是「通順」的字，不一定是「正確」的字。</td></tr>
+    <tr><td>不擅長精確計算</td><td>它是在預測數字「看起來像什麼」，不是真的在做加減乘除。</td></tr>
+    <tr><td>prompt 寫得清楚，結果差很多</td><td>你寫的每一個字都會被後面每個 token 注意到，直接改變下一個字的機率。你給的線索越明確，它越不用猜。</td></tr>
+  </table></div>
+  <div class="note tip"><b>🔑 一句話總結</b>Transformer 把每個字變成向量，讓每個字透過注意力向前面的字蒐集資訊，疊很多層之後，算出下一個字的機率。知道這一點，下一節的 prompt 技巧就不是背口訣，而是有道理的。</div>
+</section>
+
+<!-- ============ 09 進階 Prompt ============ -->
+<section class="ch" id="ap">
+  <div class="ch-h"><span class="num">09</span><h2>進階 Prompt 技巧<small>2026 年底，三家官方文件的最新建議</small></h2></div>
+  <p>第 7 節的五個要素是基礎。這一節整理 <b>OpenAI、Anthropic、Google</b> 三家公司寫給最新模型的官方提示指南（2026 年 12 月查閱，來源列在本節最後）。模型更新得很快，細節一定會再變，但下面這些原則三家的說法大致一致。表格裡的 <span class="srcb o">O</span><span class="srcb a">A</span><span class="srcb g">G</span> 表示這一條出自哪一家的文件。</p>
+
+  <h3><span class="tag">9-1</span>觀念更新：從「背咒語」到「把話說清楚」</h3>
+  <p>幾年前流行的一些寫法，在現在的模型上已經沒有必要，有些甚至會讓結果變差：</p>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th>以前的習慣</th><th>現在的建議</th><th>來源</th></tr>
+    <tr><td>每個問題都加一句「請一步一步思考」</td><td>新的模型會自己先思考再回答，通常不用特別要求。要它想得更深，改成調整工具裡的「思考程度」；只有在思考功能關閉時，才需要自己請它寫出推理過程。</td><td><span class="srcb a">A</span><span class="srcb g">G</span></td></tr>
+    <tr><td>到處用「絕對」「一定」「千萬不可」，或整句大寫</td><td>強烈的字眼只留給真的不能違反的規則。用太多，模型會反應過度，把小事也當成大事。其他情況用平常的語氣說明就好。</td><td><span class="srcb o">O</span><span class="srcb a">A</span></td></tr>
+    <tr><td>把每一個步驟都規定得死死的</td><td>說清楚目標、完成的標準和限制，讓模型自己決定怎麼做；只有步驟本身很重要時才逐步規定。</td><td><span class="srcb o">O</span></td></tr>
+    <tr><td>只說「不要做什麼」</td><td>直接說「要做什麼」。例如把「不要用條列」改成「請用完整的段落書寫」。</td><td><span class="srcb a">A</span></td></tr>
+    <tr><td>例子給越多越好</td><td>3 到 5 個、彼此不太一樣的例子就夠。例子太多或太像，模型會照抄例子的樣子。</td><td><span class="srcb a">A</span><span class="srcb g">G</span></td></tr>
+    <tr><td>自己調溫度來控制品質</td><td>一般使用保持預設值。Google 明確建議 Gemini 3 不要調低溫度，否則推理題反而可能變差。</td><td><span class="srcb g">G</span></td></tr>
+  </table></div>
+
+  <h3><span class="tag">9-2</span>十二個現在最有用的技巧</h3>
+  <div class="tblwrap"><table class="cmp nw1 tech">
+    <tr><th>技巧</th><th>怎麼做</th><th>例句</th><th>來源</th></tr>
+    <tr><td><b>1 先講目標和完成的標準</b></td><td>說明你要的結果，以及什麼情況算「做完、做對」。</td><td>「目標：比較兩組的血糖平均。完成的標準：程式可以執行，並輸出 t 檢定的 p 值和 95% 信賴區間。」</td><td><span class="srcb o">O</span><span class="srcb a">A</span></td></tr>
+    <tr><td><b>2 說明原因</b></td><td>規則後面加上「因為…」，模型才知道沒寫到的情況該怎麼處理。</td><td>「圖上的文字請用英文，因為 Colab 的圖顯示不出中文。」</td><td><span class="srcb a">A</span></td></tr>
+    <tr><td><b>3 給幾個例子</b></td><td>給 3 到 5 個你要的輸入和輸出，例子之間要有變化。</td><td>「例如：Glucose = 1050 → 可疑，可能多打一個 0。」</td><td><span class="srcb a">A</span><span class="srcb g">G</span></td></tr>
+    <tr><td><b>4 用標籤或標題分區</b></td><td>把資料、任務、格式分開放，模型才不會把資料當成指令。標籤和 Markdown 標題擇一使用，前後一致。</td><td>&lt;資料&gt;…&lt;/資料&gt;　&lt;任務&gt;…&lt;/任務&gt;</td><td><span class="srcb a">A</span><span class="srcb g">G</span></td></tr>
+    <tr><td><b>5 長資料放前面，問題放最後</b></td><td>先貼文件或資料，最後才寫你的問題，並用一句話銜接。</td><td>（貼上資料）「根據上面的資料，請回答：…」</td><td><span class="srcb a">A</span><span class="srcb g">G</span></td></tr>
+    <tr><td><b>6 指定格式和長度</b></td><td>要表格、段落還是程式碼？多長？給誰看？</td><td>「用一張表呈現，最後用兩句話總結，對象是大二學生。」</td><td><span class="srcb o">O</span><span class="srcb a">A</span><span class="srcb g">G</span></td></tr>
+    <tr><td><b>7 給它「不知道」的出路</b></td><td>先說好資料不足時該怎麼辦，可以大幅減少它硬編答案。</td><td>「如果資料裡找不到，就回答找不到，不要推測。」</td><td><span class="srcb o">O</span><span class="srcb g">G</span></td></tr>
+    <tr><td><b>8 先引用、再回答</b></td><td>讀長文件時，請它先把相關的原文句子找出來，再根據這些句子回答。</td><td>「請先列出文件中和問題有關的原文，再回答。」</td><td><span class="srcb a">A</span></td></tr>
+    <tr><td><b>9 請它檢查自己的結果</b></td><td>回答之前，請它對照你的要求再核對一次；寫程式的話，請它實際執行。</td><td>「完成前請確認每一個數字都來自程式的輸出。」</td><td><span class="srcb o">O</span><span class="srcb a">A</span></td></tr>
+    <tr><td><b>10 拆成幾個 prompt 接力</b></td><td>大任務分段做，每一段的結果你都能先檢查。常見的順序是：草稿 → 對照標準檢查 → 修改。</td><td>「先只列出分析計畫，我確認之後再寫程式。」</td><td><span class="srcb a">A</span><span class="srcb g">G</span></td></tr>
+    <tr><td><b>11 讓它用工具</b></td><td>需要最新資訊，請它上網搜尋並附上來源；需要計算，請它執行程式。</td><td>「請搜尋後回答，並附上來源連結。」「請寫程式並執行來計算。」</td><td><span class="srcb g">G</span></td></tr>
+    <tr><td><b>12 選對思考程度</b></td><td>很多工具可以選擇思考的深度。從中等開始，困難、步驟多的問題再調高；簡單的問題開太高，只是比較慢、比較貴。</td><td>簡單改寫用一般模式；設計統計分析流程才開深度思考。</td><td><span class="srcb o">O</span><span class="srcb a">A</span></td></tr>
+  </table></div>
+  <div class="note tip"><b>💡 還有一招：請 AI 幫你改 prompt</b>把你寫的 prompt 貼給 AI，請它「指出哪裡不清楚，並改寫成更明確的版本」。Anthropic 和 OpenAI 都提供自動產生或最佳化 prompt 的工具，原理相同。</div>
+
+  <h3><span class="tag">9-3</span>動手試：把一句模糊的話，升級成好的 prompt</h3>
+  <p>點下面的技巧，看 prompt 怎麼一步一步變完整。可以開開關關，比較差別。</p>
+  <div class="wbox" id="puBox">
+    <div class="wbox-h">🪜 Prompt 升級器 <small id="puCount"></small><button type="button" class="copy" style="margin-left:auto">複製 prompt</button></div>
+    <div class="wbox-b">
+      <div class="seg2" id="puChips" role="group" aria-label="選擇要套用的技巧"></div>
+      <div class="res pu-res" id="puRes"></div>
+      <div class="wmsg2" id="puMsg"></div>
+    </div>
+  </div>
+
+  <h3><span class="tag">9-4</span>脈絡工程（context engineering）：重點從「怎麼說」變成「給它看什麼」</h3>
+  <p>2025 年之後，業界開始用<b>脈絡工程</b>這個詞。<b>脈絡</b>（context）是模型這一次回答時看得到的所有內容：系統設定、整段對話、你貼的檔案、它搜尋和執行程式得到的結果。Anthropic 的說法是，模型的注意力是一份<b>有限的預算</b>：塞進去的東西越多，它對每一部分的掌握就越差，這個現象叫做 context rot（脈絡腐化）。這和 8-6 講的原理是同一件事。所以重點不是給得多，而是給得準：</p>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th>做法</th><th>在課堂上怎麼用</th></tr>
+    <tr><td><b>只給相關的內容</b></td><td>問一張圖的問題，就貼畫那張圖的程式和錯誤訊息，不用貼整份筆記本。</td></tr>
+    <tr><td><b>對話太長就重開</b></td><td>請它先「把目前的進度、欄位和已確定的決定整理成摘要」，再把摘要貼到新對話。</td></tr>
+    <tr><td><b>把重要的事寫成筆記</b></td><td>資料的欄位說明、分析的決定，自己存一份文字檔，每次開新對話先貼上。</td></tr>
+    <tr><td><b>讓它需要時再去查</b></td><td>資料很大時，上傳檔案讓它用程式讀取需要的部分，比整份貼進對話更準。</td></tr>
+  </table></div>
+
+  <h3><span class="tag">9-5</span>交代任務給「AI 代理人」</h3>
+  <p>現在很多 AI 不只回答問題，還會自己執行程式、搜尋、修改檔案，連續做很多步，這種用法叫做<b>代理人</b>（agent）。下一章 Colab 裡的 Gemini 可以自己執行程式，就是一個例子。交代這類任務時，除了前面的技巧，還要多說四件事：</p>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th>要交代的事</th><th>例句</th><th>來源</th></tr>
+    <tr><td><b>做到哪裡算完成、什麼時候該停</b></td><td>「完成三張圖並確認都能顯示之後就停下來，不要再做其他分析。」</td><td><span class="srcb o">O</span></td></tr>
+    <tr><td><b>哪些動作要先問我</b></td><td>「刪除資料、覆寫檔案之前，先問我。」</td><td><span class="srcb o">O</span><span class="srcb a">A</span><span class="srcb g">G</span></td></tr>
+    <tr><td><b>不確定時怎麼辦</b></td><td>「小地方可以自己做合理的假設，但要在最後列出你假設了什麼。」</td><td><span class="srcb o">O</span></td></tr>
+    <tr><td><b>做完要驗證並回報</b></td><td>「每一段程式都要實際執行；最後列出你做了什麼、哪些地方需要我檢查。」</td><td><span class="srcb o">O</span><span class="srcb a">A</span></td></tr>
+  </table></div>
+  <div class="note warn"><b>⚠ 技巧不能取代檢查</b>prompt 寫得再好，只是讓 AI 比較不容易錯，不代表它不會錯。第 5 節的三條原則仍然有效：數字要能追到程式的輸出、看得懂才用、小步前進隨時檢查。病人資料不貼給 AI 的規定，也不會因為 prompt 寫得好而改變。</div>
+
+  <h3><span class="tag">9-6</span>資料來源</h3>
+  <ul class="srclist">
+    <li><span class="srcb o">O</span>OpenAI，Prompt guidance（GPT-5.5 與 GPT-6.2 版）：<a href="https://developers.openai.com/api/docs/guides/prompt-guidance" target="_blank" rel="noopener">developers.openai.com/api/docs/guides/prompt-guidance</a></li>
+    <li><span class="srcb a">A</span>Anthropic，Prompting best practices：<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">platform.claude.com/docs/…/claude-prompting-best-practices</a></li>
+    <li><span class="srcb a">A</span>Anthropic，Effective context engineering for AI agents：<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">anthropic.com/engineering/effective-context-engineering-for-ai-agents</a></li>
+    <li><span class="srcb g">G</span>Google，Prompt design strategies（含 Gemini 3 的建議）：<a href="https://ai.google.dev/gemini-api/docs/prompting-strategies" target="_blank" rel="noopener">ai.google.dev/gemini-api/docs/prompting-strategies</a></li>
+    <li>Transformer 原始論文：Vaswani et al.（2017），Attention Is All You Need：<a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arxiv.org/abs/1706.03762</a></li>
+  </ul>
+  <p style="font-size:14px;color:var(--muted)">以上內容查閱於 2026 年 12 月。這些文件是寫給開發者看的，本節挑出一般使用者在聊天工具裡也用得到的部分，並改寫成課堂上的例子。</p>
+</section>
+
+<!-- ============ 10 ============ -->
 <section class="ch" id="a8">
-  <div class="ch-h"><span class="num">08</span><h2>小測驗<small>確認觀念，再進入實戰</small></h2></div>
+  <div class="ch-h"><span class="num">10</span><h2>小測驗<small>確認觀念，再進入實戰</small></h2></div>
   <div class="quiz" id="quiz"></div>
   <div class="note link"><b>➡ 下一章</b>觀念有了，接下來到 Google Colab 實際操作：從下載鐵達尼號的資料開始，用 AI 一步一步完成清理、統計、畫圖和結論。</div>
   <div class="next">
@@ -1121,7 +1327,99 @@ document.addEventListener('click', async e => {
 </script>
 
 <!-- 語音導覽：引擎 + 這一頁的講稿 -->
+<script>
+/* 08 注意力示範 */
+(() => {
+  const row = document.getElementById('attRow'); if (!row) return;
+  const bars = document.getElementById('attBars'), msg = document.getElementById('attMsg');
+  const T = ['病人', '的', '血糖', '太', '高', '，', '醫師', '請', '他', '少', '吃', '甜食'];
+  /* 每個可點的字：對「自己和前面的字」的注意力權重（示範用，加總為 1） */
+  const W = {
+    2: [[0, .55], [1, .25], [2, .20]],
+    4: [[2, .55], [3, .20], [0, .15], [4, .10]],
+    6: [[0, .30], [2, .20], [4, .20], [6, .20], [5, .10]],
+    8: [[0, .60], [6, .15], [7, .15], [8, .10]],
+    10: [[8, .35], [9, .30], [7, .15], [0, .10], [10, .10]],
+    11: [[10, .35], [2, .30], [4, .15], [9, .10], [11, .10]],
+  };
+  const WHY = {
+    2: '「血糖」最注意「病人」：這是誰的血糖？',
+    4: '「高」最注意「血糖」：是什麼東西太高？',
+    6: '「醫師」注意前面的「病人」「血糖」「高」：這位醫師面對的是什麼狀況？',
+    8: '「他」最注意「病人」：代名詞指的是誰？注意它給「醫師」的權重低很多。',
+    10: '「吃」注意「他」和「少」：誰吃？吃多還是吃少？',
+    11: '「甜食」注意「吃」和前面的「血糖」「高」：為什麼這裡會出現甜食？',
+  };
+  const els = T.map((t, i) => {
+    const e = document.createElement(W[i] ? 'button' : 'span');
+    if (W[i]) { e.type = 'button'; e.setAttribute('aria-label', '看「' + t + '」在注意誰'); }
+    e.className = 'tk'; e.innerHTML = '<i></i><b></b>'; e.lastChild.textContent = t;
+    if (W[i]) e.addEventListener('click', () => show(i));
+    row.appendChild(e); return e;
+  });
+  function show(k) {
+    const w = new Map(W[k]);
+    els.forEach((e, i) => {
+      e.classList.toggle('cur', i === k); e.classList.toggle('future', i > k);
+      e.firstChild.style.opacity = i <= k && w.has(i) ? (w.get(i) * 0.75).toFixed(2) : 0;
+      if (e.tagName === 'BUTTON') e.setAttribute('aria-pressed', i === k);
+    });
+    bars.innerHTML = '';
+    [...W[k]].sort((a, b) => b[1] - a[1]).forEach(([i, v]) => {
+      const r = document.createElement('div'); r.className = 'br';
+      r.innerHTML = '<span class="t"></span><span class="track"><span class="fill"></span></span><span class="v"></span>';
+      r.children[0].textContent = T[i] + (i === k ? '（自己）' : '');
+      r.children[1].firstChild.style.width = (v * 100) + '%';
+      r.children[2].textContent = Math.round(v * 100) + '%';
+      bars.appendChild(r);
+    });
+    msg.textContent = WHY[k] + (k < T.length - 1 ? ' 變淡的字在它後面，還沒寫出來，所以看不到。' : '');
+  }
+  show(8);
+})();
+
+/* 09 Prompt 升級器 */
+(() => {
+  const chips = document.getElementById('puChips'); if (!chips) return;
+  const res = document.getElementById('puRes'), msg = document.getElementById('puMsg'), cnt = document.getElementById('puCount');
+  const B = [
+    ['goal', '目標和標準', '目標：找出可能是輸入錯誤或不合理的數值。\n完成的標準：每一個可疑的值，都列出所在的列、欄位和你的理由。', '技巧 1：它知道要找什麼，也知道做到什麼程度才算完成。'],
+    ['why', '說明原因', '原因：這份資料之後要做統計分析，錯誤的值會讓平均和檢定結果失真，所以寧可多列幾個，再由我判斷。', '技巧 2：知道原因，它就明白「寧可多列」，遇到模稜兩可的值也會列出來。'],
+    ['tag', '分區，資料放前面', null, '技巧 4 和 5：資料和任務用標籤分開，資料在前、問題在後。'],
+    ['ex', '給例子', '例子：\n列 7，Glucose = 1050 → 可疑，可能多打一個 0\n列 12，Age = -3 → 不合理，年齡不會是負的\n列 15，Sex = "m" → 寫法不一致，其他列都是 "M"', '技巧 3：三個不同類型的例子，讓它知道「可疑」包含哪些情況。'],
+    ['fmt', '指定格式', '輸出格式：一張表，欄位是「列、欄位、原始值、問題、建議」；最後用兩句話總結。', '技巧 6：結果可以直接貼進報告，不用再整理。'],
+    ['idk', '不知道的出路', '如果無法判斷一個值是否合理，請標示「不確定」並說明還需要什麼資訊。不要自行猜測，也不要修改資料。', '技巧 7：先說好不確定時怎麼辦，它就不會硬給一個答案。'],
+    ['chk', '自我檢查', '回答之前，請再對照一次資料，確認你列出的列號和數值都和原始資料一致。', '技巧 9：請它交卷前再核對一次。'],
+  ];
+  const on = new Set();
+  const DATA = '（貼上去識別化的資料，欄位：ID、Sex、Age、Glucose、HbA1c）';
+  B.forEach(([k, label]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => { on.has(k) ? on.delete(k) : on.add(k); b.setAttribute('aria-pressed', on.has(k)); draw(k); });
+    chips.appendChild(b);
+  });
+  const add = (txt, cls) => { const s = document.createElement('span'); s.className = cls || ''; s.textContent = txt; res.appendChild(s); return s; };
+  function draw(last) {
+    res.innerHTML = '';
+    const body = B.filter(([k, , t]) => t && on.has(k));
+    if (on.has('tag')) {
+      add('<資料>', 'pu-l pu-t'); add(DATA, 'pu-l'); add('</資料>', 'pu-l pu-t'); add('\n'); add('<任務>', 'pu-l pu-t');
+      if (!on.has('goal')) add('請檢查上面這份檢驗資料有沒有問題。', 'pu-l');
+      body.forEach(([, , t]) => add(t, 'pu-b'));
+      add('</任務>', 'pu-l pu-t');
+    } else {
+      add('幫我看這份檢驗資料有沒有問題。', 'pu-l'); add(DATA, 'pu-l');
+      body.forEach(([, , t]) => add(t, 'pu-b'));
+    }
+    cnt.textContent = '已套用 ' + on.size + ' / ' + B.length + ' 個技巧';
+    const hit = B.find(([k]) => k === last);
+    msg.textContent = !on.size ? '現在只有一句模糊的話：AI 不知道什麼叫「有問題」，也不知道要回答成什麼樣子。點上面的技巧試試看。'
+      : hit && on.has(last) ? hit[3] : on.size === B.length ? '七個技巧都套用了。和最開始的那一句話比比看。' : '';
+  }
+  draw();
+})();
+</script>
 <script src="tour/voice-tour.js?v=6"></script>
-<script src="tour/ai.js?v=6"></script>
+<script src="tour/ai.js?v=8"></script>
 </body>
 </html>
