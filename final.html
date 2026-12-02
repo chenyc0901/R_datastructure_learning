@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="期末專題：從 Kaggle 選一份資料，在 Colab 用 R 完成分析並上台報告。推薦資料集、必做任務、現場任務與自我檢查。">
+<meta property="og:title" content="R 寶的 AI × Colab 實戰：鐵達尼號">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%A2%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<title>R 寶的期末專題：Kaggle 資料分析報告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+[hidden]{display:none!important}
+
+/* A reading page: side table of contents + chapters; every code block is an editable, runnable R cell */
+:root{
+  --bg:#eef1f4; --panel:#fbfcfd; --sunk:#f1f4f7; --ink:#16202b; --muted:#45515e; --line:#d3dae2;
+  --accent:#1d5fae; --accent-ink:#ffffff; --accent-soft:#dde9f7;
+  --amber:#b97d06; --amber-soft:#fdf1cf; --ok:#1d8656; --ok-soft:#dcf2e6; --bad:#c0392b; --bad-soft:#fbe3e0;
+  --t-kw:#8b2fc9; --t-str:#1d7a3a; --t-num:#b4530a; --t-com:#7f8a96; --t-fn:#1d5fae; --t-op:#a3324b;
+  --f-display:"Huninn","Noto Sans TC","PingFang TC",system-ui,sans-serif;
+  --f-body:"Noto Sans TC","PingFang TC",system-ui,-apple-system,sans-serif;
+  --f-code:"JetBrains Mono",ui-monospace,Menlo,Consolas,"Noto Sans TC",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141a; --panel:#161d25; --sunk:#11171e; --ink:#e3e9f0; --muted:#93a1b1; --line:#283340;
+    --accent:#6aa5ec; --accent-ink:#0b1622; --accent-soft:#1b2c42;
+    --amber:#e9b949; --amber-soft:#3a3018; --ok:#4cc58b; --ok-soft:#163327; --bad:#f07167; --bad-soft:#3a1d1b;
+    --t-kw:#c792ea; --t-str:#9ccc65; --t-num:#f5a65b; --t-com:#6c7a89; --t-fn:#82b1ff; --t-op:#ff8fa3;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f141a; --panel:#161d25; --sunk:#11171e; --ink:#e3e9f0; --muted:#93a1b1; --line:#283340;
+  --accent:#6aa5ec; --accent-ink:#0b1622; --accent-soft:#1b2c42;
+  --amber:#e9b949; --amber-soft:#3a3018; --ok:#4cc58b; --ok-soft:#163327; --bad:#f07167; --bad-soft:#3a1d1b;
+  --t-kw:#c792ea; --t-str:#9ccc65; --t-num:#f5a65b; --t-com:#6c7a89; --t-fn:#82b1ff; --t-op:#ff8fa3;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;font-variant-ligatures:none}
+textarea,pre,code{font-variant-ligatures:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+code{font-family:var(--f-code);font-size:.9em}
+p code,li code,td code,.note code{background:var(--sunk);border:1px solid var(--line);border-radius:4px;padding:0 .3em}
+
+.page{max-width:1180px;margin:0 auto;padding:24px 16px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:980px){.page{grid-template-columns:minmax(0,1fr);gap:20px}}
+
+/* header */
+.hero{grid-column:1/-1}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--accent)}
+.hero .eyebrow{margin:18px 0 4px;font-family:var(--f-code);font-size:14px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.hero h1{font-family:var(--f-display);font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0;text-wrap:balance}
+.hero p{margin:10px 0 0;color:var(--muted);max-width:66ch}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{font-size:14px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:2px 12px;color:var(--muted)}
+.pill b{color:var(--ink)}
+
+/* toc */
+.toc{position:sticky;top:20px;font-size:14px}
+.toc h2{font-size:13px;letter-spacing:.14em;color:var(--muted);margin:0 0 8px;font-weight:600}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none;border-left:3px solid transparent}
+.toc a:hover{background:var(--panel)}
+.toc a[aria-current="true"]{background:var(--accent-soft);border-left-color:var(--accent)}
+.toc .n{font-family:var(--f-code);font-size:13px;color:var(--muted);min-width:1.6em}
+.toc .ck{margin-left:auto;color:var(--ok);font-weight:700;visibility:hidden}
+.toc a.done .ck{visibility:visible}
+.toc .prog{margin-top:12px;font-size:14px;color:var(--muted)}
+@media (max-width:980px){
+  .toc{position:static;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .toc ol{flex-direction:row;flex-wrap:wrap}
+  .toc a{border-left:0;padding:4px 10px}
+}
+
+/* chapters */
+main{min-width:0}
+.ch{padding-top:12px;margin-bottom:56px;scroll-margin-top:16px}
+.ch-h{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+.ch-h .num{font-family:var(--f-code);font-size:40px;font-weight:600;color:var(--accent);line-height:1}
+.ch-h h2{font-family:var(--f-display);font-size:clamp(24px,3.4vw,30px);margin:0;line-height:1.25}
+.ch-h small{display:block;font-family:var(--f-body);font-size:14px;color:var(--muted);font-weight:400}
+h3{font-size:19px;margin:30px 0 8px;line-height:1.4}
+h3 .tag{font-family:var(--f-code);font-size:13px;color:var(--muted);font-weight:400;margin-right:8px}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:22px}
+
+.note{border-radius:10px;padding:12px 16px;margin:14px 0;border:1px solid var(--line);background:var(--panel);font-size:15px}
+.note > b:first-child{display:block;margin-bottom:2px}
+.note.tip{background:var(--ok-soft);border-color:transparent}
+.note.warn{background:var(--bad-soft);border-color:transparent}
+.note.lab{background:var(--amber-soft);border-color:transparent}
+.note.link{background:var(--accent-soft);border-color:transparent}
+
+table.cmp{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.cmp th,table.cmp td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.cmp th{background:var(--sunk);font-size:14px;color:var(--muted);font-weight:600}
+table.cmp tr:last-child td{border-bottom:0}
+.tblwrap{overflow-x:auto}
+
+/* runnable cells */
+.cell{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:14px 0;overflow:hidden}
+.cell-h{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--line);background:var(--sunk);font-size:14px}
+.cell-h .lab{font-weight:600;color:var(--muted);margin-right:auto}
+.cell-h button{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:2px 10px;font-size:14px}
+.cell-h button.run{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}
+.ed{position:relative;font-family:var(--f-code);font-size:14px;line-height:1.6}
+.ed pre,.ed textarea{margin:0;padding:12px 14px;font:inherit;line-height:inherit;white-space:pre;tab-size:2;overflow:hidden;border:0}
+.ed pre{position:absolute;inset:0;pointer-events:none;color:var(--ink)}
+.ed textarea{position:relative;display:block;width:100%;resize:none;background:transparent;color:transparent;caret-color:var(--ink);overflow-x:auto;min-height:3.4em}
+.ed textarea::selection{background:color-mix(in srgb,var(--accent) 30%,transparent);color:transparent}
+.t-kw{color:var(--t-kw);font-weight:600}.t-str{color:var(--t-str)}.t-num{color:var(--t-num)}.t-com{color:var(--t-com);font-style:italic}.t-fn{color:var(--t-fn)}.t-op{color:var(--t-op)}
+.out{margin:0;border-top:1px dashed var(--line);padding:10px 14px;font-family:var(--f-code);font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;background:var(--sunk);min-height:2.4em}
+.out .err{color:var(--bad)}
+.out .dim{color:var(--muted)}
+.envrow{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 10px;border-top:1px solid var(--line);font-family:var(--f-code);font-size:13.5px;background:var(--sunk)}
+.envrow span{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:1px 8px}
+.envrow span b{color:var(--accent);font-weight:600;margin-right:6px}
+
+/* exercises */
+.ex{border:2px solid var(--accent);border-radius:14px;padding:16px 18px 6px;margin:26px 0 8px;background:var(--panel)}
+.ex.passed{border-color:var(--ok)}
+.ex-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.ex-h .badge{font-family:var(--f-code);font-size:13px;font-weight:600;color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:1px 8px}
+.ex.passed .ex-h .badge{background:var(--ok)}
+.ex-h h3{margin:0;font-size:18px}
+.ex-h .st{margin-left:auto;font-size:14px;color:var(--ok);font-weight:700}
+.ex .cell{margin:12px 0}
+.ex .cell-h button.sol{margin-left:4px}
+.verdict{margin:0 0 12px;padding:10px 14px;border-radius:10px;font-size:14.5px}
+.verdict.ok{background:var(--ok-soft)}
+.verdict.no{background:var(--bad-soft)}
+.verdict code{background:transparent;border:0}
+.verdict pre{margin:6px 0 0;font-family:var(--f-code);font-size:14px;white-space:pre-wrap}
+
+/* modal */
+.modal{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:grid;place-items:center;padding:16px;z-index:50}
+.card{background:var(--panel);border-radius:16px;padding:22px 22px 18px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25);max-height:calc(100vh - 32px);overflow:auto}
+.card.wide{width:min(820px,100%)}
+.card h3{margin:0 0 4px;font-family:var(--f-display);font-size:22px}
+.card .row{display:flex;gap:8px;margin-top:12px}
+.card input{flex:1;min-width:0;font:inherit;font-family:var(--f-code);font-size:18px;letter-spacing:4px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--sunk);color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:6px 16px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.card .err{min-height:1.4em;margin:6px 0 0;color:var(--bad);font-size:14px}
+.card .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
+.card pre.solcode{margin:10px 0 0;padding:12px 14px;border-radius:10px;background:var(--sunk);border:1px solid var(--line);font-family:var(--f-code);font-size:14.5px;line-height:1.6;overflow-x:auto;white-space:pre}
+.card.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion: reduce){.card.shake{animation:none}}
+
+.next{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.next a{flex:1 1 240px;display:block;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.next a:hover{border-color:var(--accent)}
+.next a span{display:block;font-size:14px;color:var(--muted)}
+.next a b{font-size:17px}
+
+/* ---------- tidyverse chapter ---------- */
+:root{--rose:#c2410c;--rose-soft:#fde7da;--teal:#0f8a7e;--teal-soft:#d6f3ef;--violet:#7c3aed;--violet-soft:#ede5fd;
+  --c1:#2f6fe0;--c1s:#dbe7fb;--c2:#d9480f;--c2s:#fde4d6;--c3:#2b8a3e;--c3s:#d8f1dd;--c4:#9c36b5;--c4s:#f1dcf6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--rose:#fb923c;--rose-soft:#3b2416;--teal:#35d6c3;--teal-soft:#123430;--violet:#a78bfa;--violet-soft:#2a2140;
+  --c1:#82b1ff;--c1s:#1c2c47;--c2:#ff9b6a;--c2s:#40261a;--c3:#69db7c;--c3s:#173822;--c4:#e599f7;--c4s:#3a2141}}
+:root[data-theme="dark"]{--rose:#fb923c;--rose-soft:#3b2416;--teal:#35d6c3;--teal-soft:#123430;--violet:#a78bfa;--violet-soft:#2a2140;
+  --c1:#82b1ff;--c1s:#1c2c47;--c2:#ff9b6a;--c2s:#40261a;--c3:#69db7c;--c3s:#173822;--c4:#e599f7;--c4s:#3a2141}
+.hero-row{display:flex;align-items:center;gap:18px}
+.hero-row .bot{width:clamp(64px,10vw,96px);height:auto;flex:none}
+h4{font-size:16px;margin:20px 0 6px}
+.lead{font-size:17px}
+p code,li code,td code,.note code{overflow-wrap:anywhere}
+.stage{min-width:0;max-width:100%}
+.small{font-size:14px;color:var(--muted)}
+
+/* cell output: console colours like RStudio */
+.out .msg{color:var(--muted)}
+.out .warn{color:var(--amber)}
+.out .err{color:var(--bad)}
+.out.only-plot{display:none}
+.out .pre-tag{display:block;font-family:var(--f-body);font-size:13px;color:var(--muted);margin-bottom:4px}
+.plots{border-top:1px solid var(--line);background:#fff;padding:8px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.plots img{display:block;width:100%;max-width:620px;height:auto}
+.cell.running .run{opacity:.6}
+.cell.static .ed textarea{cursor:default}
+.cell .chain{font-family:var(--f-code);font-size:12.5px;color:var(--teal);border:1px solid var(--teal);border-radius:99px;padding:0 7px;margin-right:auto;margin-left:-4px}
+.cell-h .lab + .chain{margin-left:0}
+
+/* the R status pill */
+.rstat{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:45;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);
+  background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 16px 8px 10px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.rstat[hidden]{display:none}
+.rstat .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--bg) 35%,transparent);border-top-color:var(--bg);animation:spin .8s linear infinite;flex:none}
+.rstat.ok .spin{animation:none;border-color:var(--ok);background:var(--ok)}
+.rstat.bad .spin{animation:none;border-color:var(--bad);background:var(--bad)}
+.rstat button{border:0;background:transparent;color:inherit;opacity:.7;padding:0 2px;font-size:16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* drawer: files R wrote */
+.pcbtn{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:9px 16px 9px 10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);font-weight:700;font-size:14.5px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.pcbtn svg{width:28px;height:28px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:50;background:var(--panel);border-left:1px solid var(--line);box-shadow:-12px 0 32px rgba(0,0,0,.18);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer-h{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--sunk)}
+.drawer-h b{margin-right:auto;font-size:16px}
+.drawer-h button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:3px 10px;font-size:14.5px}
+.drawer-b{flex:1;overflow:auto;padding:10px 14px 16px}
+.tree{font-family:var(--f-code);font-size:14.5px;line-height:1.75;margin:0;padding:0;list-style:none}
+.tree ul{list-style:none;margin:0;padding-left:18px;border-left:1px dashed var(--line)}
+.tree button{border:0;background:none;padding:0 6px;border-radius:6px;font:inherit;color:var(--ink);text-align:left}
+.tree button:hover{background:var(--accent-soft)}
+.tree button.sel{background:var(--accent);color:var(--accent-ink)}
+.tree .d{color:var(--muted);font-weight:600}
+.tree small{color:var(--muted);font-size:12.5px;margin-left:6px}
+.viewer{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.viewer .fh{display:flex;gap:8px;align-items:center;padding:6px 10px;background:var(--sunk);border-bottom:1px solid var(--line);font-family:var(--f-code);font-size:13.5px;color:var(--muted);word-break:break-all}
+.viewer pre{margin:0;padding:10px 12px;font-family:var(--f-code);font-size:13.5px;line-height:1.5;max-height:340px;overflow:auto;white-space:pre}
+.viewer img{display:block;width:100%;height:auto;background:#fff}
+.dnote{font-size:14px;color:var(--muted);margin:10px 0 0}
+.dlbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sunk)}
+.dlbar button{border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;border-radius:8px;padding:5px 12px;font-size:14px}
+.dlbar span{font-size:13.5px;color:var(--muted);flex:1 1 200px}
+.tree button.dl,.viewer button.dl{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:0 6px;margin-left:6px;font-size:13px;color:var(--accent)}
+.tree button.dl:hover,.viewer button.dl:hover{border-color:var(--accent)}
+
+/* shared widget frame */
+.widget{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:18px 0;overflow:hidden}
+.widget-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sunk)}
+.widget-h .ttl{font-weight:700;margin-right:auto;display:flex;align-items:center;gap:8px}
+.widget-h .ttl::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:3px 10px;font-size:14.5px;font-family:var(--f-code)}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.wcode{margin:0;padding:10px 14px;font-family:var(--f-code);font-size:14px;border-bottom:1px solid var(--line);white-space:pre-wrap;word-break:break-word;background:var(--sunk)}
+.wcode .hot{background:var(--amber-soft);outline:1.5px solid var(--amber);border-radius:3px}
+.wmsg{padding:10px 14px;font-size:14.5px;color:var(--muted);border-top:1px solid var(--line)}
+.wmsg b{color:var(--ink)}
+.wctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.wctl button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 12px;font-size:14px}
+.wctl button.go{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}
+.wctl button:disabled{opacity:.45;cursor:default}
+
+/* variants: same plot, one thing changed */
+.variants .vimg{background:#fff;display:flex;justify-content:center;padding:8px}
+.variants .vimg img{display:block;width:100%;max-width:620px;height:auto}
+.variants .vimg .none{padding:40px;color:#667;font-size:14px}
+.variants .stepnav{display:flex;gap:6px;margin-left:auto}
+.variants .stepnav button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:2px 10px}
+
+/* mini tables used by the animated widgets */
+.mt{border-collapse:separate;border-spacing:0;font-family:var(--f-code);font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.mt th,.mt td{padding:3px 10px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left;transition:background .35s,opacity .35s,color .35s}
+.mt th{background:var(--sunk);color:var(--muted);font-weight:600}
+.mt td.num{text-align:right}
+.mt tr:last-child td{border-bottom:0}
+.mt .ty th{font-weight:400;font-size:12.5px;padding-top:0;color:var(--muted)}
+.mt .na{color:var(--muted);font-style:italic}
+.mt .gone{opacity:.25;text-decoration:line-through}
+.mt .pick{background:var(--ok-soft)}
+.mt .new{background:var(--amber-soft)}
+.mt .colpick{background:var(--accent-soft)}
+.mt .g1{background:var(--c1s)} .mt .g2{background:var(--c2s)} .mt .g3{background:var(--c3s)} .mt .g4{background:var(--c4s)}
+.mt .fromx{box-shadow:inset 3px 0 0 var(--c1)} .mt .fromy{box-shadow:inset 3px 0 0 var(--c2)}
+.mt caption{caption-side:top;text-align:left;font-family:var(--f-body);font-size:14px;color:var(--muted);padding:0 0 4px}
+.stage{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-start;padding:14px;overflow-x:auto}
+.stage .arrow{align-self:center;font-size:22px;color:var(--muted)}
+.stage .col{display:flex;flex-direction:column;gap:10px}
+.flipin{animation:flipin .45s ease}
+@keyframes flipin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* diagrams */
+.fig{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;max-width:860px;margin:0 auto;color:var(--ink)}
+.fig figcaption{font-size:14.5px;color:var(--muted);text-align:center;margin-top:8px}
+.fig svg text{font-family:var(--f-body)}
+.fig svg .mono{font-family:var(--f-code)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.cards div{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px;font-size:14.5px}
+.cards code{font-weight:700;font-size:15px}
+.cards p{margin:2px 0 0;color:var(--muted)}
+.cards .k{display:inline-block;font-size:12.5px;border-radius:99px;padding:0 8px;margin-left:6px;background:var(--accent-soft);color:var(--accent)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;font-size:14.5px}
+.flow span{border:1.5px solid var(--line);border-radius:10px;padding:4px 12px;background:var(--panel)}
+.flow i{font-style:normal;color:var(--muted)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin:8px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:700;display:grid;place-items:center}
+
+/* quiz */
+.quiz{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.qz{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px}
+.qz p{margin:0 0 8px;font-weight:600}
+.qz .opts{display:flex;flex-wrap:wrap;gap:6px}
+.qz .opts button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:14px;font-family:var(--f-code)}
+.qz .opts button.right{border-color:var(--ok);background:var(--ok-soft);font-weight:700}
+.qz .opts button.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.qz .fb{margin-top:8px;font-size:14px;color:var(--muted)}
+.qz-score{font-weight:700}
+.example-ch .ch-h .num{color:var(--teal)}
+.example-ch .ch-h h2::before{content:"實作範例";display:block;font-family:var(--f-body);font-size:14px;letter-spacing:.1em;color:var(--teal);font-weight:600}
+.bio-ch .ch-h .num{color:var(--violet)}
+.bio-ch .ch-h h2::before{color:var(--violet);content:"實作範例 · 生物資訊"}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px;font-size:14px;align-items:center}
+.uses a{font-family:var(--f-code);font-size:13.5px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:1px 9px;text-decoration:none;color:var(--ink)}
+.uses a:hover{border-color:var(--accent)}
+.setup{font-family:var(--f-code);font-size:14px;background:var(--sunk);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:10px 0;white-space:pre-wrap;color:var(--muted)}
+.setup b{color:var(--ink);font-weight:600}
+/* supplement: statistics */
+.stat-ch .ch-h .num{color:var(--rose)}
+.stat-ch .ch-h h2::before{content:"補充章節";display:block;font-family:var(--f-body);font-size:14px;letter-spacing:.1em;color:var(--rose);font-weight:600}
+.perm-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px}
+.perm-stage svg{display:block;width:100%;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.perm-stage svg text{font-family:var(--f-body)}
+.perm-cap{font-size:14px;color:var(--muted);margin-bottom:4px}
+@media (max-width:720px){.perm-stage{grid-template-columns:minmax(0,1fr)}}
+.dt-chart{padding:12px 10px 4px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.dt-chart svg{display:block;width:100%;min-width:720px;max-width:960px;height:auto;margin:0 auto}
+.dt-chart .nd rect{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.dt-chart .nd.q rect{fill:var(--sunk)}
+.dt-chart .nd.lf{cursor:pointer}
+.dt-chart .nd.lf:hover rect{stroke:var(--accent)}
+.dt-chart .nd.on rect{stroke:var(--accent);stroke-width:2.5;fill:var(--accent-soft)}
+.dt-chart .nd.pick rect{fill:var(--ok-soft);stroke:var(--ok);stroke-width:2.5}
+.dt-chart .ed{fill:none;stroke:var(--line);stroke-width:1.5}
+.dt-chart .ed.on{stroke:var(--accent);stroke-width:3}
+.dt-chart text{font-size:13.5px;fill:var(--ink);font-family:var(--f-body)}
+.dt-chart text.t{fill:var(--muted);font-size:12.5px}
+.dt-chart text.f{font-family:var(--f-code);font-size:12.5px;fill:var(--accent)}
+.dt-panel{padding:12px 14px}
+.dt-path{display:flex;flex-wrap:wrap;gap:6px;font-size:14.5px;margin-bottom:8px;align-items:center}
+.dt-path button{border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:1px 10px;font-size:14px}
+.dt-q{font-weight:700;margin:0 0 8px}
+.dt-opts{display:flex;flex-wrap:wrap;gap:8px}
+.dt-opts button{border:1.5px solid var(--accent);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 14px;font-size:14.5px}
+.dt-opts button:hover{background:var(--accent-soft)}
+.widget-h .dt-reset{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:2px 10px;font-size:14px}
+.dt-result{border-top:1px solid var(--line)}
+.dt-leaf{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,0.7fr);gap:0}
+.dt-leaf .wcode{border-bottom:1px dashed var(--line)}
+.dt-leaf .out{max-height:360px;overflow:auto}
+.dt-notes{padding:10px 14px;border-left:1px solid var(--line);font-size:14.5px}
+.dt-notes p{margin:0 0 8px}
+@media (max-width:720px){.dt-leaf{grid-template-columns:minmax(0,1fr)}.dt-notes{border-left:0;border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion: reduce){.drawer{transition:none}.flipin{animation:none}.rstat .spin{animation-duration:3s}}
+@media (max-width:640px){.rstat{font-size:13.5px;bottom:76px}}
+
+/* ---------- AI pages ---------- */
+.toc .n{min-width:1.9em}
+.lede-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.lede-grid > div{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.lede-grid > div b{display:block;font-size:15.5px;margin-bottom:2px}
+.lede-grid .ic{font-size:22px;line-height:1;display:block;margin-bottom:4px}
+/* prompt card */
+.prompt{border:1.5px solid var(--violet);border-radius:12px;background:var(--violet-soft);margin:16px 0;overflow:hidden}
+.prompt-h{display:flex;align-items:center;gap:8px;padding:7px 8px 4px 14px;font-size:14.5px;font-weight:700;color:var(--violet)}
+.prompt-h .k{font-family:var(--f-code);font-weight:600;font-size:13px;background:var(--violet);color:#fff;border-radius:6px;padding:0 7px}
+.prompt-h .copy{margin-left:auto}
+.prompt pre{margin:0;padding:2px 16px 14px;font-family:var(--f-body);font-size:15px;line-height:1.75;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+.prompt pre i{color:var(--muted);font-style:normal;background:color-mix(in srgb,var(--panel) 70%,transparent);border-radius:4px;padding:0 4px}
+.copy{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:2px 10px;font-size:14px;font-weight:600;color:var(--ink)}
+.copy.ok{border-color:var(--ok);color:var(--ok)}
+/* code + output (static, run in Colab) */
+.py{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:14px 0;overflow:hidden}
+.py .cell-h .lab{font-family:var(--f-code)}
+.py pre.src{margin:0;padding:12px 14px;font-family:var(--f-code);font-size:14px;line-height:1.6;overflow-x:auto;white-space:pre;tab-size:4}
+.py .out{white-space:pre;overflow-x:auto;word-break:normal}
+.py .out .pre-tag{font-family:var(--f-body)}
+.py .figout{border-top:1px dashed var(--line);background:#fff;padding:10px}
+.py .figout img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+.py .figout.wide img{max-width:820px}
+.py .out .err{white-space:pre-wrap}
+/* check box */
+.check{border-left:4px solid var(--teal);background:var(--teal-soft);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0;font-size:15px}
+.check > b:first-child{display:block;color:var(--teal);margin-bottom:2px}
+.check ul{margin:4px 0}
+.aisay{border:1px dashed var(--line);border-radius:12px;background:var(--panel);padding:10px 16px;margin:14px 0;font-size:15px}
+.aisay > b:first-child{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;margin-bottom:4px}
+/* step done button */
+.stepdone{display:flex;justify-content:flex-end;margin:18px 0 0}
+.stepdone button{border:1.5px solid var(--ok);background:var(--panel);color:var(--ok);border-radius:999px;padding:4px 16px;font-weight:700;font-size:14px}
+.stepdone button[aria-pressed="true"]{background:var(--ok);color:#fff}
+/* download bar */
+.dlrow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.dlrow a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 14px;font-weight:600;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.dlrow a.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.dlrow a small{font-weight:400;color:inherit;opacity:.75}
+/* flow strip */
+.flow-strip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-size:14px}
+.flow-strip span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 12px;font-weight:600}
+.flow-strip i{font-style:normal;color:var(--muted)}
+/* timeline */
+.tl{position:relative;margin:18px 0;padding-left:26px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .era{position:relative;margin:20px 0 6px;font-weight:700;font-size:15px;color:var(--ec,var(--accent))}
+.tl .era::before{content:"";position:absolute;left:-23px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--ec,var(--accent))}
+.tl .ev{position:relative;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:5px 0;font-size:15px}
+.tl .ev::before{content:"";position:absolute;left:-20px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--panel);border:2px solid var(--ec,var(--accent))}
+.tl .ev .y{font-family:var(--f-code);font-weight:600;color:var(--muted)}
+.tl .ev.hot b{color:var(--ec,var(--accent))}
+.tl .winter{margin:8px 0;padding:6px 12px;border-radius:8px;background:var(--sunk);font-size:14px;color:var(--muted)}
+/* generic svg figure */
+.svgfig{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px;margin:14px 0}
+.svgfig svg{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
+.svgfig svg text{font-family:var(--f-body)}
+.svgfig figcaption{font-size:14.5px;color:var(--muted);text-align:center;margin-top:6px}
+/* role table */
+table.role td:nth-child(2){background:color-mix(in srgb,var(--accent-soft) 55%,transparent)}
+table.role td:nth-child(3){background:color-mix(in srgb,var(--violet-soft) 55%,transparent)}
+/* widgets */
+.wbox{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:18px 0;overflow:hidden}
+.wbox-h{padding:8px 14px;background:var(--sunk);border-bottom:1px solid var(--line);font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wbox-h small{font-weight:400;color:var(--muted)}
+.wbox-b{padding:14px}
+.wbox svg{display:block;width:100%;height:auto}
+.wbox svg text{font-family:var(--f-body)}
+.wctl2{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px;margin-top:10px}
+.wctl2 label{display:flex;align-items:center;gap:8px;font-weight:600}
+.wctl2 output{font-family:var(--f-code);color:var(--accent);font-weight:700;min-width:3.5em}
+.wctl2 input[type=range]{width:180px;max-width:50vw}
+.seg2{display:flex;flex-wrap:wrap;gap:6px}
+.seg2 button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 12px;font-size:14px}
+.seg2 button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.tok-row{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px;font-size:16px}
+.tok-row span{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:1px 8px}
+.tok-row span.new{border-color:var(--violet);background:var(--violet-soft);font-weight:700}
+.bars{display:flex;flex-direction:column;gap:5px}
+.bars .br{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14.5px}
+.bars .br .t{text-align:right;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .br .track{display:block;height:18px;background:var(--sunk);border-radius:5px;overflow:hidden}
+.bars .br .fill{display:block;height:100%;background:var(--violet);border-radius:5px;transition:width .35s}
+.bars .br.bad .fill{background:var(--bad)}
+.bars .br .v{font-family:var(--f-code);font-size:14px;color:var(--muted)}
+.bars .br.pick .t{color:var(--violet)}
+.wmsg2{margin-top:10px;font-size:14.5px;min-height:1.6em}
+.pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pb label{display:flex;flex-direction:column;gap:3px;font-size:14.5px;font-weight:700;margin-bottom:8px}
+.pb label span{font-weight:400;color:var(--muted)}
+.pb textarea{font:inherit;font-size:14.5px;line-height:1.6;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg);color:var(--ink);resize:vertical;min-height:2.6em}
+.pb .res{border:1.5px solid var(--violet);border-radius:10px;background:var(--violet-soft);padding:10px 12px;font-size:14.5px;white-space:pre-wrap;word-break:break-word;min-height:200px}
+.pb .meter{display:flex;gap:4px;margin:8px 0 4px;flex-wrap:wrap}
+.pb .meter span{font-size:13.5px;border-radius:999px;padding:1px 9px;border:1px solid var(--line);color:var(--muted)}
+.pb .meter span.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+@media (max-width:760px){.pb{grid-template-columns:minmax(0,1fr)}}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.vs > div{border-radius:12px;padding:10px 14px;font-size:14.5px}
+.vs .no{background:var(--bad-soft)}.vs .yes{background:var(--ok-soft)}
+.vs > div > b:first-child{display:block;margin-bottom:4px}
+.vs p{margin:4px 0}
+@media (max-width:640px){.vs{grid-template-columns:minmax(0,1fr)}}
+.cklist{list-style:none;padding:0;margin:10px 0}
+.cklist li{margin:6px 0}
+.cklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.cklist input{margin-top:6px;width:18px;height:18px;accent-color:var(--ok);flex:none}
+/* ---------- Colab mock screenshots (always light, like a real screenshot) ---------- */
+.shot{margin:18px 0 8px}
+.shot .scroll{overflow-x:auto;border-radius:12px;border:1px solid #c9ced6;box-shadow:0 8px 28px rgba(15,23,42,.12)}
+.mock{min-width:600px;background:#fff;color:#202124;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;font-size:14px;line-height:1.45}
+.mock *{box-sizing:border-box}
+.mk-browser{display:flex;align-items:center;gap:8px;background:#dfe3e8;padding:7px 10px}
+.mk-browser .dots{display:flex;gap:5px}.mk-browser .dots i{width:10px;height:10px;border-radius:50%;background:#f25f58}.mk-browser .dots i+i{background:#fbbe2e}.mk-browser .dots i+i+i{background:#3bc840}
+.mk-browser .url{flex:1;background:#fff;border-radius:999px;padding:3px 14px;color:#5f6368;font-size:13.5px}
+.mk-top{display:flex;align-items:center;gap:10px;padding:8px 12px 2px}
+.mk-logo{font-weight:800;color:#e8710a;font-size:15px;letter-spacing:.02em}
+.mk-file{font-size:16px;color:#202124}
+.mk-file u{text-decoration:none;border:1px solid #1a73e8;border-radius:3px;padding:0 4px}
+.mk-top .sp{flex:1}
+.mk-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid #dadce0;border-radius:6px;padding:2px 10px;background:#fff;color:#3c4043;white-space:nowrap}
+.mk-btn.blue{background:#e8f0fe;border-color:#d2e3fc;color:#1967d2}
+.mk-btn.gem{background:linear-gradient(90deg,#eaf1ff,#f3e8ff);border-color:#d7ccf5;color:#5b3fc4;font-weight:700}
+.mk-menu{display:flex;gap:14px;padding:2px 12px 6px 12px;color:#3c4043;font-size:14px;flex-wrap:wrap}
+.mk-menu .on{background:#e8eaed;border-radius:4px;padding:0 5px;margin:0 -5px}
+.mk-tool{display:flex;align-items:center;gap:8px;padding:5px 12px;border-top:1px solid #e0e0e0;border-bottom:1px solid #e0e0e0;background:#fafafa}
+.mk-tool .sp{flex:1}
+.mk-ram{font-size:12.5px;color:#188038;display:inline-flex;align-items:center;gap:4px}
+.mk-ram::before{content:"✓";font-weight:700}
+.mk-main{display:flex;min-height:200px}
+.mk-side{width:40px;flex:none;border-right:1px solid #e0e0e0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 0;color:#5f6368;font-size:15px;background:#fff}
+.mk-side .on{color:#1a73e8;background:#e8f0fe;border-radius:6px;padding:2px 4px}
+.mk-panel{width:200px;flex:none;border-right:1px solid #e0e0e0;padding:8px 10px;font-size:13.5px;background:#fff}
+.mk-panel h5{margin:0 0 6px;font-size:14px}
+.mk-panel .icons{display:flex;gap:8px;margin-bottom:8px;color:#5f6368}
+.mk-panel .icons span{border:1px solid #dadce0;border-radius:4px;padding:0 5px}
+.mk-panel .icons span.hl{border-color:#ea4335;background:#fce8e6;color:#c5221f}
+.mk-panel .f{padding:2px 0;display:flex;gap:6px;align-items:center}
+.mk-panel .f.sel{background:#e8f0fe;border-radius:4px;padding:2px 4px;margin:0 -4px}
+.mk-nb{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-width:0;background:#fff}
+.mk-cell{display:flex;gap:8px;align-items:flex-start}
+.mk-run{width:24px;height:24px;flex:none;border-radius:50%;border:1.5px solid #5f6368;display:grid;place-items:center;font-size:12.5px;color:#5f6368;margin-top:3px}
+.mk-run.go{background:#202124;border-color:#202124;color:#fff}
+.mk-code{flex:1;min-width:0;background:#f7f7f7;border:1px solid #e0e0e0;border-radius:4px;padding:6px 10px;font-family:"JetBrains Mono",Menlo,monospace;font-size:13.5px;white-space:pre;color:#202124}
+.mk-code.focus{border-color:#1a73e8;box-shadow:0 0 0 1px #1a73e8 inset;background:#fff}
+.mk-code .ph{color:#80868b;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+.mk-code .ph a{color:#1a73e8;text-decoration:underline}
+.mk-out{margin:4px 0 0 32px;font-family:"JetBrains Mono",Menlo,monospace;font-size:13px;white-space:pre;color:#202124}
+.mk-out.err{background:#fce8e6;border-radius:4px;padding:6px 10px;color:#a50e0e;white-space:pre-wrap}
+.mk-text{margin-left:32px;font-size:15px;font-weight:700}
+.mk-cellbar{display:flex;gap:6px;justify-content:center;padding:2px 0}
+.mk-chat{width:250px;flex:none;border-left:1px solid #e0e0e0;background:#fbfaff;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.mk-chat h5{margin:0;font-size:14px;color:#5b3fc4}
+.mk-chat .u{align-self:flex-end;background:#e8f0fe;border-radius:12px 12px 2px 12px;padding:6px 10px;max-width:92%}
+.mk-chat .a{background:#fff;border:1px solid #e6e1f7;border-radius:12px 12px 12px 2px;padding:6px 10px}
+.mk-chat .a code{display:block;background:#f1f3f4;border-radius:4px;padding:4px 6px;margin:4px 0;font-family:"JetBrains Mono",Menlo,monospace;font-size:12.5px;white-space:pre;overflow:hidden}
+.mk-chat .in{margin-top:auto;border:1px solid #dadce0;border-radius:999px;padding:5px 12px;color:#80868b;background:#fff}
+.mk-dialog{margin:18px auto;width:min(560px,94%);border-radius:10px;box-shadow:0 6px 30px rgba(0,0,0,.25);background:#fff;overflow:hidden}
+.mk-dialog .dh{padding:12px 16px 4px;font-size:16px}
+.mk-dialog .tabs{display:flex;gap:16px;padding:0 16px;border-bottom:1px solid #e0e0e0;color:#5f6368;font-size:13.5px;flex-wrap:wrap}
+.mk-dialog .tabs span{padding:6px 0}
+.mk-dialog .tabs .on{color:#1a73e8;border-bottom:2px solid #1a73e8}
+.mk-dialog .rows{padding:6px 16px}
+.mk-dialog .rows div{padding:5px 0;border-bottom:1px solid #f1f3f4;color:#3c4043}
+.mk-dialog .df{display:flex;justify-content:flex-end;gap:10px;padding:10px 16px}
+.mk-gen{margin-left:32px;border:1px solid #d7ccf5;border-radius:10px;background:#fbfaff;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.mk-gen .box{flex:1;border:1px solid #dadce0;border-radius:999px;padding:4px 12px;background:#fff;color:#202124}
+.mk-menu-pop{position:relative}
+.mk-pop{position:absolute;left:0;top:100%;margin-top:4px;background:#fff;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.22);padding:6px 0;width:220px;z-index:2;font-size:13.5px}
+.mk-pop div{padding:4px 14px;color:#3c4043;display:flex;justify-content:space-between}
+.mk-pop div.hl{background:#e8f0fe}
+.mk-pop hr{border:0;border-top:1px solid #e0e0e0;margin:4px 0}
+.mk-pop small{color:#80868b}
+.mk-n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#e8453c;color:#fff;font:700 12px/1 system-ui,sans-serif;border:2px solid #fff;box-shadow:0 0 0 1px #e8453c;flex:none;vertical-align:middle;margin:0 3px}
+.shot figcaption{font-size:14.5px;color:var(--muted);margin-top:8px}
+.shot figcaption b{color:var(--ink)}
+ol.legend{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 16px;font-size:14.5px}
+ol.legend li{display:flex;gap:6px;align-items:flex-start}
+ol.legend .mk-n{margin-top:3px}
+table.nw1 td:first-child{white-space:nowrap}
+.shot.real a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 28px rgba(15,23,42,.14);background:#1f1f1f}
+.shot.real img{display:block;width:100%;height:auto}
+.out .warn{color:var(--amber)}
+.py .colabout{border-top:1px dashed var(--line);background:#1f1f1f;padding:8px 10px 10px}
+.py .colabout .pre-tag{display:block;color:#bdc1c6;font-size:13px;margin-bottom:6px}
+.py .colabout img{display:block;width:100%;height:auto;border-radius:6px}
+.py .figout .pre-tag{display:block;color:#5f6368;font-size:13px;margin-bottom:4px;font-family:var(--f-body)}
+
+/* ---- 期末專題 ---- */
+.ds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:14px}
+.ds{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.ds p{margin:2px 0}
+.ds-h{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.ds-h b{font-size:17px}
+.ds-en{font-family:var(--f-code);font-size:12.5px;color:var(--muted);word-break:break-word}
+.ds-meta{font-size:13.5px;color:var(--accent);font-weight:600}
+.ds-lv{font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 10px;border:1px solid;white-space:nowrap}
+.ds-lv.lv-入門{color:var(--ok);background:var(--ok-soft);border-color:var(--ok)}
+.ds-lv.lv-中等{color:var(--amber);background:var(--amber-soft);border-color:var(--amber)}
+.ds-lv.lv-挑戰{color:var(--rose);background:var(--rose-soft);border-color:var(--rose)}
+.ds-k{font-size:13px;font-weight:700;color:var(--muted);margin-top:4px}
+.ds ul{margin:0;padding-left:1.2em}
+.ds li{margin:2px 0}
+.ds-trap{background:var(--amber-soft);border-radius:8px;padding:8px 10px;font-size:14px;margin-top:4px}
+.ds-trap b{display:block;font-size:13px}
+.ds-go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--accent);text-decoration:none}
+.ds-go:hover{text-decoration:underline}
+.tk-list{display:flex;flex-direction:column;gap:8px}
+.tk{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg);cursor:pointer;font-size:15px}
+.tk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--ok)}
+.tk p{margin:2px 0;font-size:14.5px}
+.tk.on{border-color:var(--ok);background:var(--ok-soft)}
+.tk-ref{font-size:13.5px;color:var(--muted)}
+</style>
+<style id="clarity">
+/* PingFang / JhengHei are hinted for screens and read sharper than the web-loaded Noto subset */
+html:root{--f-body:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,sans-serif;--f-display:var(--f-body);--f-han:var(--f-body);--f-code:"JetBrains Mono",ui-monospace,Menlo,Consolas,"PingFang TC","Microsoft JhengHei",monospace}
+html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+.lv,.big,.rank,.ch-h h2,.hero h1,.brand h1,.mission h2,.card h3,.boss h3{font-weight:700}
+</style>
+<!-- 亮色／暗色切換與對比修正 -->
+<script src="tour/theme.js?v=8"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="rbBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa5ff"/><stop offset="1" stop-color="#2f6fe0"/></linearGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+  </defs>
+  <symbol id="rbao" viewBox="0 0 150 150">
+    <ellipse cx="62" cy="143" rx="34" ry="5" fill="#000" opacity=".18"/>
+    <line x1="62" y1="16" x2="62" y2="30" stroke="#8fb6ff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="62" cy="12" r="6" fill="#ffb547"/>
+    <rect x="18" y="28" width="88" height="74" rx="28" fill="url(#rbBody)"/>
+    <rect x="30" y="42" width="64" height="42" rx="17" fill="#0b1422"/>
+    <rect x="42" y="53" width="12" height="16" rx="6" fill="#35d6c3"/><rect x="70" y="53" width="12" height="16" rx="6" fill="#35d6c3"/>
+    <path d="M52 75 q10 7 20 0" stroke="#35d6c3" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect x="36" y="100" width="52" height="30" rx="11" fill="#2a5fc4"/>
+    <circle cx="62" cy="115" r="10" fill="#0b1422"/>
+    <text x="62" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#eaf1fa">R</text>
+    <rect x="22" y="103" width="15" height="9" rx="4.5" fill="#2a5fc4" transform="rotate(25 30 107)"/>
+    <rect x="86" y="96" width="30" height="9" rx="4.5" fill="#2a5fc4" transform="rotate(-28 88 100)"/>
+    <polygon points="128,64 140,78 128,92 116,78" fill="#35d6c3" stroke="#a6f0e7" stroke-width="2.5" stroke-linejoin="round"/>
+    <ellipse cx="46" cy="132" rx="11" ry="6" fill="#9fb0c7"/><ellipse cx="78" cy="132" rx="11" ry="6" fill="#9fb0c7"/>
+  </symbol>
+</svg>
+
+<header class="hero page" style="padding-bottom:0">
+  <div style="grid-column:1/-1">
+    <nav class="crumbs" aria-label="導覽">
+      <a href="./">← 大數據分析與實踐 · 課程首頁</a>
+      <a href="colab.html">← 上一單元：AI × Colab 實戰</a>
+    </nav>
+    <div class="eyebrow">Part 11 · Final project presentation</div>
+    <div class="hero-row">
+      <svg class="bot" viewBox="0 0 150 150" role="img" aria-label="R 寶"><use href="#rbao"/></svg>
+      <h1>R 寶的期末專題：Kaggle 資料分析報告</h1>
+    </div>
+    <p>前面十個單元學的東西，最後要用在一份你自己選的資料上。到 <a href="https://www.kaggle.com/datasets" target="_blank" rel="noopener">Kaggle</a> 選一份資料，在 Google Colab 用 R 完成一份完整的分析，然後上台口頭報告。這一頁說明怎麼選資料、有哪些推薦的資料集、報告時一定要完成哪些任務，以及上台前的自我檢查。做法和上一章的鐵達尼號完全一樣，只是這一次題目由你決定。</p>
+    <div class="meta"><span class="pill">9 份推薦資料集</span><span class="pill">8 個必做任務 · 3 個現場任務</span><span class="pill">工具：Colab 的 <b>R</b> + AI</span></div>
+    <div class="dlrow">
+      <a class="primary" href="https://www.kaggle.com/datasets" target="_blank" rel="noopener">🔎 到 Kaggle 找資料集</a>
+      <a href="colab.html">↩ 複習：AI × Colab 的完整流程</a>
+      <a href="pvalue.html">↩ 複習：該用哪一種檢定</a>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" aria-label="目錄">
+    <h2>目錄</h2>
+    <ol id="toc">
+      <li><a href="#f1"><span class="n">01</span>專題要做什麼</a></li>
+      <li><a href="#f2"><span class="n">02</span>Kaggle 怎麼用</a></li>
+      <li><a href="#f3"><span class="n">03</span>推薦的資料集</a></li>
+      <li><a href="#f4"><span class="n">04</span>報告的必做任務</a></li>
+      <li><a href="#f5"><span class="n">05</span>現場任務與加分</a></li>
+      <li><a href="#f6"><span class="n">06</span>報告怎麼安排</a></li>
+      <li><a href="#f7"><span class="n">07</span>上台前自我檢查</a></li>
+    </ol>
+  </nav>
+
+  <main>
+<!-- ============ 01 ============ -->
+<section class="ch" id="f1">
+  <div class="ch-h"><span class="num">01</span><h2>專題要做什麼<small>一個問題，一份資料，一個有根據的答案</small></h2></div>
+  <p>期末專題不是比誰的程式長、誰的圖多，而是看你能不能<b>用資料回答一個問題</b>，而且每一步都說得出理由。整個流程就是這門課走過的路：</p>
+  <figure class="svgfig">
+    <svg viewBox="0 0 760 130" role="img" aria-label="專題的六個步驟">
+      <defs><marker id="arF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <g font-size="14" text-anchor="middle" font-weight="700">
+        <rect x="6" y="22" width="112" height="60" rx="12" fill="var(--sunk)" stroke="var(--line)"/><text x="62" y="48" fill="var(--ink)">① 選資料</text><text x="62" y="68" font-size="12" font-weight="400" fill="var(--muted)">Kaggle</text>
+        <rect x="132" y="22" width="112" height="60" rx="12" fill="var(--violet-soft)" stroke="var(--violet)"/><text x="188" y="48" fill="var(--violet)">② 提問題</text><text x="188" y="68" font-size="12" font-weight="400" fill="var(--muted)">先寫下預期</text>
+        <rect x="258" y="22" width="112" height="60" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="314" y="48" fill="var(--accent)">③ 清理</text><text x="314" y="68" font-size="12" font-weight="400" fill="var(--muted)">tidyverse</text>
+        <rect x="384" y="22" width="112" height="60" rx="12" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="440" y="48" fill="var(--teal)">④ 畫圖</text><text x="440" y="68" font-size="12" font-weight="400" fill="var(--muted)">ggplot2</text>
+        <rect x="510" y="22" width="112" height="60" rx="12" fill="var(--rose-soft)" stroke="var(--rose)"/><text x="566" y="48" fill="var(--rose)">⑤ 檢定</text><text x="566" y="68" font-size="12" font-weight="400" fill="var(--muted)">p 值與效應量</text>
+        <rect x="636" y="22" width="118" height="60" rx="12" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="695" y="48" fill="var(--amber)">⑥ 結論</text><text x="695" y="68" font-size="12" font-weight="400" fill="var(--muted)">回答問題、說限制</text>
+      </g>
+      <g stroke="var(--muted)" stroke-width="2"><line x1="120" y1="52" x2="128" y2="52" marker-end="url(#arF)"/><line x1="246" y1="52" x2="254" y2="52" marker-end="url(#arF)"/><line x1="372" y1="52" x2="380" y2="52" marker-end="url(#arF)"/><line x1="498" y1="52" x2="506" y2="52" marker-end="url(#arF)"/><line x1="624" y1="52" x2="632" y2="52" marker-end="url(#arF)"/></g>
+      <text x="380" y="114" font-size="13" text-anchor="middle" fill="var(--muted)">每一步都可以請 AI 幫忙寫程式，但數字要來自你執行的程式，結論要由你負責</text>
+    </svg>
+  </figure>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th>項目</th><th>要求</th></tr>
+    <tr><td><b>資料</b></td><td>從 Kaggle 選一份表格資料（CSV）。可以從第 3 節的推薦清單選，也可以自己找，條件見 2-3。</td></tr>
+    <tr><td><b>工具</b></td><td>Google Colab 的 R 執行階段，使用 tidyverse 和 ggplot2。可以使用 AI，但要依照任務 7 說明怎麼用。</td></tr>
+    <tr><td><b>繳交</b></td><td>① 報告用的投影片　② 可以從頭執行到尾的 Colab notebook　③ 原始的 CSV 檔或下載連結</td></tr>
+    <tr><td><b>時間、分組、繳交期限</b></td><td>依老師在課堂上的公告。</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section class="ch" id="f2">
+  <div class="ch-h"><span class="num">02</span><h2>Kaggle 怎麼用<small>找資料、看說明、下載、讀進 Colab</small></h2></div>
+  <p><b>Kaggle</b> 是全世界最大的資料科學社群網站之一，任何人都可以上傳資料集、分享分析的 notebook、參加比賽。對我們來說，它是一個很大的公開資料庫：每一份資料集都有說明頁、欄位介紹，還有其他人做過的分析可以參考。</p>
+
+  <h3><span class="tag">2-1</span>下載一份資料集的步驟</h3>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th>步驟</th><th>怎麼做</th></tr>
+    <tr><td><b>1 註冊登入</b></td><td>到 kaggle.com，用 Google 帳號就可以註冊。下載資料需要登入。</td></tr>
+    <tr><td><b>2 先讀說明頁</b></td><td>每份資料集的 <b>Data Card</b> 分頁會說明資料的來源、每一欄的意思。往下可以直接預覽 CSV 的內容和每一欄的分布。</td></tr>
+    <tr><td><b>3 下載</b></td><td>按右上角的 <b>Download</b>，會得到一個 zip 檔，解壓縮之後就是 CSV。</td></tr>
+    <tr><td><b>4 上傳到 Colab</b></td><td>在 Colab 左邊的檔案面板把 CSV 拖進去，或按上傳的按鈕。</td></tr>
+    <tr><td><b>5 讀進 R</b></td><td><code>library(tidyverse)</code>　<code>df &lt;- read_csv("檔名.csv")</code>　<code>glimpse(df)</code></td></tr>
+  </table></div>
+  <div class="note warn"><b>⚠ Colab 的檔案會消失</b>Colab 的執行階段中斷之後，上傳的檔案就不見了，下次要重新上傳。請把 CSV 留一份在自己的電腦或雲端硬碟。</div>
+
+  <h3><span class="tag">2-2</span>說明頁上要看什麼</h3>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th>要看的地方</th><th>為什麼</th></tr>
+    <tr><td><b>資料怎麼來的</b></td><td>是真實收集的、從別的研究整理來的，還是<b>電腦合成的</b>？合成資料可以練習方法，但不能拿來下醫學結論。這一點報告時一定要講。</td></tr>
+    <tr><td><b>每一欄的意思和單位</b></td><td>不知道欄位的意思就無法解讀結果。說明頁沒寫清楚的資料集，盡量不要選。</td></tr>
+    <tr><td><b>授權（License）</b></td><td>確認可以用在課堂報告，並在投影片上註明資料來源和作者。</td></tr>
+    <tr><td><b>Code 分頁</b></td><td>可以看別人怎麼分析，當作參考。但別人的結論不一定對，程式也多半是 Python；你的分析要自己做、自己驗證。</td></tr>
+  </table></div>
+
+  <h3><span class="tag">2-3</span>自己找資料集的條件</h3>
+  <div class="vs">
+    <div class="yes"><b>✓ 適合</b><p>表格資料，一個 CSV 檔就能分析</p><p>大約 300 到 10,000 列，10 到 30 欄以內</p><p>同時有數值欄位和類別欄位</p><p>說明頁有寫每一欄的意思</p><p>你對這個主題有興趣，能提出想知道的問題</p></div>
+    <div class="no"><b>✗ 不適合</b><p>影像、聲音、長篇文字的資料</p><p>幾十萬列以上，或要合併很多個檔案</p><p>沒有欄位說明，或看不出資料怎麼來的</p><p>課堂上已經做過的鐵達尼號</p><p>含有可以辨識個人身分的資料</p></div>
+  </div>
+  <div class="note"><b>自己找資料集的同學</b>請先把資料集的網址給老師確認，再開始做。</div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section class="ch" id="f3">
+  <div class="ch-h"><span class="num">03</span><h2>推薦的資料集<small>九份，都適合用這學期學的方法分析</small></h2></div>
+  <p>下面九份資料集都是一個 CSV 檔就能分析的表格資料。每一張卡片列出資料的大小、可以問的問題，還有<b>清理時會遇到的陷阱</b>：這些陷阱正是任務 3 要你處理的事。列數和欄位是 2026 年 12 月整理的，資料集可能更新，請以你下載到的檔案為準。</p>
+  <div class="wbox" id="dsBox">
+    <div class="wbox-h">📚 資料集清單 <small id="dsCount"></small></div>
+    <div class="wbox-b">
+      <div class="seg2" id="dsFilter" role="group" aria-label="篩選資料集"></div>
+      <div class="ds-grid" id="dsGrid"></div>
+    </div>
+  </div>
+  <div class="note tip"><b>💡 怎麼選</b>先選主題，再看陷阱。「入門」的資料很乾淨，可以把時間花在問題和圖上；「中等」和「挑戰」的資料要先處理缺值或編碼的問題，但這些處理本身就是報告裡很好的內容。</div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section class="ch" id="f4">
+  <div class="ch-h"><span class="num">04</span><h2>報告的必做任務<small>八個任務，每一個都要出現在報告裡</small></h2></div>
+  <p>不管選哪一份資料，報告都要完成下面八個任務。每個任務後面標出它對應到哪一個單元，忘記怎麼做可以回去看。可以勾選來記錄進度，勾選的結果只存在你自己的瀏覽器。</p>
+  <div class="wbox" id="tkBox">
+    <div class="wbox-h">✅ 必做任務 <small id="tkCount"></small></div>
+    <div class="wbox-b"><div class="tk-list" id="tkList"></div></div>
+  </div>
+  <div class="note warn"><b>⚠ 三件最常被扣分的事</b>① 報告裡的數字是 AI 回答的，不是程式算出來的。② 有 p 值，卻沒有說效應有多大。③ 把「有相關」說成「造成」：這些都是觀察性的資料，只能說有關聯，不能說因果。</div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section class="ch" id="f5">
+  <div class="ch-h"><span class="num">05</span><h2>現場任務與加分<small>證明這份分析是你自己懂的</small></h2></div>
+  <h3><span class="tag">5-1</span>現場任務：報告時當場完成</h3>
+  <p>報告的時候請把 Colab notebook 開著。報告結束後，老師或同學會從下面三種任務裡指定一個，請你<b>當場</b>完成。這些任務不難，只要程式是你自己看懂的，改一兩行就能做到。</p>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th>現場任務</th><th>例子</th><th>在確認什麼</th></tr>
+    <tr><td><b>A 改一張圖</b></td><td>「把這張圖改成依性別分開畫。」「把 y 軸換成另一個欄位。」</td><td>你看得懂自己的 ggplot 程式，知道 <code>aes()</code> 和 <code>facet_wrap()</code> 在做什麼。</td></tr>
+    <tr><td><b>B 換一個分組再算一次</b></td><td>「改成依年齡層分組，再算一次平均。」</td><td>你會用 <code>group_by()</code> 和 <code>summarise()</code>，而且能當場解讀新的結果。</td></tr>
+    <tr><td><b>C 解釋一行程式或一個數字</b></td><td>「這一行 <code>filter()</code> 在做什麼？拿掉會怎樣？」「這個 p 值是什麼意思？」</td><td>你知道每一步為什麼要做，不是整段複製 AI 的回答。</td></tr>
+  </table></div>
+  <div class="note"><b>現場可以用 AI 嗎？</b>可以，但你要說得出 AI 改了什麼、為什麼這樣改。卡住的時候，把你的想法說出來，比沉默好。</div>
+
+  <h3><span class="tag">5-2</span>加分任務：選做</h3>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th>加分任務</th><th>說明</th><th>對應單元</th></tr>
+    <tr><td><b>多變數模型</b></td><td>用線性迴歸 <code>lm()</code> 或 logistic regression <code>glm()</code> 同時考慮兩個以上的變項，並解釋係數。</td><td><a href="colab.html">Colab 實戰 09</a></td></tr>
+    <tr><td><b>多重比較校正</b></td><td>做了三個以上的檢定時，用 <code>p.adjust()</code> 校正 p 值，並說明為什麼需要。</td><td><a href="pvalue.html">p 值教室</a></td></tr>
+    <tr><td><b>發現被混淆的關係</b></td><td>找到一個「整體看是一個方向，分組之後方向相反或消失」的例子，並解釋原因。</td><td>—</td></tr>
+    <tr><td><b>把程式寫成 function</b></td><td>把重複做的事（例如對每一欄畫同一種圖）寫成 function，再用 <code>map()</code> 或 <code>lapply()</code> 套用。</td><td><a href="algo.html">演算法</a>、<a href="apply.html">apply 家族</a></td></tr>
+    <tr><td><b>和別人的分析比較</b></td><td>在 Kaggle 的 Code 分頁找一份別人的分析，指出你同意和不同意的地方。</td><td>—</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section class="ch" id="f6">
+  <div class="ch-h"><span class="num">06</span><h2>報告怎麼安排<small>建議的投影片順序</small></h2></div>
+  <p>下面是建議的順序，每一列大約一到兩張投影片。實際的報告時間依老師公告，時間短就精簡，但八個必做任務都要出現。</p>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th>順序</th><th>內容</th><th>對應任務</th></tr>
+    <tr><td><b>1 開場</b></td><td>題目、組員、一句話說明你想回答的問題。</td><td>2</td></tr>
+    <tr><td><b>2 資料</b></td><td>資料來源、幾列幾欄、重要欄位的意思、資料怎麼收集的。</td><td>1</td></tr>
+    <tr><td><b>3 清理</b></td><td>發現了什麼問題、怎麼處理、處理前後剩幾列。</td><td>3</td></tr>
+    <tr><td><b>4 探索</b></td><td>摘要表和圖。一張投影片只放一張圖，標題直接寫這張圖的結論。</td><td>4、5</td></tr>
+    <tr><td><b>5 檢定</b></td><td>用哪一種檢定、為什麼、結果是什麼、效應有多大。</td><td>6</td></tr>
+    <tr><td><b>6 AI 使用</b></td><td>哪些部分用了 AI、一個 prompt、一個 AI 出錯而你抓到的例子。</td><td>7</td></tr>
+    <tr><td><b>7 結論</b></td><td>回答開場的問題、這份分析的限制、如果有更多時間會做什麼。</td><td>8</td></tr>
+    <tr><td><b>8 現場任務</b></td><td>切到 Colab，當場完成指定的任務。</td><td>現場</td></tr>
+  </table></div>
+  <h3><span class="tag">6-1</span>投影片和圖的建議</h3>
+  <div class="vs">
+    <div class="yes"><b>✓ 建議</b><p>圖的標題寫結論：「吸菸者的醫療費用是不吸菸者的三倍以上」</p><p>座標軸有名稱和單位，字夠大，坐在後面也看得到</p><p>數字取到合理的位數，並寫出人數 n</p><p>程式碼只放最關鍵的幾行，其餘留在 notebook</p></div>
+    <div class="no"><b>✗ 避免</b><p>圖的標題只寫「Boxplot」或欄位名稱</p><p>一張投影片塞四張圖</p><p>整頁貼滿程式碼或 R 的原始輸出</p><p>照著投影片唸，或唸 AI 寫的講稿</p></div>
+  </div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section class="ch" id="f7">
+  <div class="ch-h"><span class="num">07</span><h2>上台前自我檢查<small>十個問題，都答得出來再上台</small></h2></div>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th></th><th>問自己</th></tr>
+    <tr><td><b>1</b></td><td>我能用一句話說出我的研究問題嗎？</td></tr>
+    <tr><td><b>2</b></td><td>我知道這份資料是誰、在什麼時候、怎麼收集的嗎？它是真實資料還是合成資料？</td></tr>
+    <tr><td><b>3</b></td><td>清理之後剩下幾列？少掉的那些列，是為什麼被拿掉的？</td></tr>
+    <tr><td><b>4</b></td><td>投影片上的每一個數字，都能在 notebook 的輸出裡找到嗎？</td></tr>
+    <tr><td><b>5</b></td><td>notebook 重新開啟、從第一格執行到最後一格，不會出錯嗎？</td></tr>
+    <tr><td><b>6</b></td><td>我說得出為什麼選這個檢定，而不是另一個嗎？</td></tr>
+    <tr><td><b>7</b></td><td>除了 p 值，我有報告差異有多大（效應量或信賴區間）嗎？</td></tr>
+    <tr><td><b>8</b></td><td>我的結論有沒有說得太滿？有沒有把相關說成因果？</td></tr>
+    <tr><td><b>9</b></td><td>notebook 裡的每一行程式，我都能解釋嗎？</td></tr>
+    <tr><td><b>10</b></td><td>我有註明資料來源，並且說明哪些地方用了 AI 嗎？</td></tr>
+  </table></div>
+  <div class="note link"><b>➡ 需要複習</b>整個分析流程在 <a href="colab.html">AI × Colab 實戰</a>；清理資料在 <a href="tidy.html">tidyverse 完全手冊</a>；畫圖在 <a href="ggplot.html">ggplot2 畫室</a>；選檢定在 <a href="pvalue.html">p 值教室</a>；怎麼對 AI 下指令在 <a href="ai.html">AI 入門</a>的第 8 和第 9 節。</div>
+  <div class="next">
+    <a href="colab.html"><span>上一單元</span><b>R 寶的 AI × Colab 實戰 →</b></a>
+    <a href="pvalue.html"><span>統計方法複習</span><b>R 寶的 p 值教室 →</b></a>
+    <a href="./"><span>課程首頁</span><b>大數據分析與實踐 →</b></a>
+  </div>
+</section>
+  </main>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+  /* ---- 推薦資料集 ---- */
+  const K = 'https://www.kaggle.com/datasets/';
+  const DS = [
+    { n: 'Heart Failure Prediction', zh: '心臟病預測', u: 'fedesoriano/heart-failure-prediction', by: 'fedesoriano', tag: '醫療與健康', lv: '中等', size: '918 列 · 12 欄',
+      what: '由五個心臟病資料庫合併而成，每一列是一位受檢者：年齡、性別、胸痛類型、靜止血壓、膽固醇、最大心跳等，以及是否有心臟病。',
+      q: ['有心臟病和沒有心臟病的人，最大心跳（MaxHR）差多少？', '胸痛類型和心臟病有沒有關聯？', '運動時是否出現心絞痛，和心臟病的比例有什麼關係？'],
+      trap: 'Cholesterol 有很多 0，RestingBP 也有 0。活人的膽固醇和血壓不可能是 0，這些其實是缺值，要先處理。' },
+    { n: 'Stroke Prediction Dataset', zh: '中風預測', u: 'fedesoriano/stroke-prediction-dataset', by: 'fedesoriano', tag: '醫療與健康', lv: '挑戰', size: '5,110 列 · 12 欄',
+      what: '每一列是一個人：性別、年齡、高血壓、心臟病、婚姻、工作類型、平均血糖、BMI、吸菸狀態，以及是否中風。',
+      q: ['中風和沒中風的人，年齡和平均血糖差多少？', '有高血壓的人，中風的比例比較高嗎？', '控制年齡之後，吸菸狀態和中風還有關聯嗎？（加分）'],
+      trap: 'bmi 的缺值寫成文字 "N/A"，會讓整欄被讀成文字；smoking_status 有 Unknown；中風的人只占大約 5%，兩組人數差很多。說明頁沒有公開資料的原始來源，要列為限制。' },
+    { n: 'Pima Indians Diabetes Database', zh: '糖尿病（Pima 族女性）', u: 'uciml/pima-indians-diabetes-database', by: 'UCI Machine Learning', tag: '醫療與健康', lv: '中等', size: '768 列 · 9 欄',
+      what: '美國國家糖尿病、消化與腎臟疾病研究所的資料：懷孕次數、口服葡萄糖耐量試驗的血糖、血壓、皮褶厚度、胰島素、BMI、年齡，以及是否有糖尿病。',
+      q: ['有糖尿病和沒有糖尿病的人，血糖和 BMI 各差多少？', '年齡層和糖尿病的比例有什麼關係？', '血糖和 BMI 哪一個和糖尿病的關聯比較強？'],
+      trap: 'Glucose、BloodPressure、SkinThickness、Insulin、BMI 的 0 其實是缺值。全部都是 21 歲以上的 Pima 族女性，結論不能直接推到其他族群。' },
+    { n: 'Breast Cancer Wisconsin (Diagnostic)', zh: '乳癌細胞核特徵', u: 'uciml/breast-cancer-wisconsin-data', by: 'UCI Machine Learning', tag: '醫療與健康', lv: '入門', size: '569 列 · 約 32 欄',
+      what: '從乳房腫塊細針抽吸（FNA）的數位影像，計算出細胞核的半徑、質地、周長、面積、平滑度等特徵，以及診斷結果：良性（B）或惡性（M）。',
+      q: ['良性和惡性腫塊的細胞核半徑差多少？', '哪幾個特徵在兩組之間差異最大？', '半徑、周長、面積三者之間是什麼關係？為什麼？'],
+      trap: '最後有一個全部空白的欄位要刪掉，id 欄也用不到。30 個特徵裡很多彼此高度相關，選三到五個深入分析就好，不用全部都做。' },
+    { n: 'Medical Cost Personal Datasets', zh: '個人醫療保險費用', u: 'mirichoi0218/insurance', by: 'Miri Choi', tag: '生活', lv: '入門', size: '1,338 列 · 7 欄',
+      what: '美國的保險資料，出自教科書《Machine Learning with R》：年齡、性別、BMI、子女數、是否吸菸、地區，以及保險支付的醫療費用。',
+      q: ['吸菸者和不吸菸者的醫療費用差多少？', 'BMI 和費用的關係，在吸菸者和不吸菸者身上一樣嗎？', '四個地區的費用有差別嗎？'],
+      trap: '沒有缺值，很適合入門。但費用（charges）的分布嚴重右偏，少數人的費用非常高：要想清楚該看平均還是中位數，以及 t 檢定的前提是否符合。' },
+    { n: 'Sleep Health and Lifestyle', zh: '睡眠健康與生活型態', u: 'uom190346a/sleep-health-and-lifestyle-dataset', by: 'uom190346a', tag: '生活', lv: '中等', size: '374 列 · 13 欄',
+      what: '每一列是一個人：性別、年齡、職業、睡眠時數、睡眠品質、運動量、壓力、BMI 類別、血壓、心跳、每日步數、睡眠障礙。',
+      q: ['不同職業的睡眠時數有差別嗎？', '壓力程度和睡眠品質是什麼關係？', '有睡眠障礙和沒有的人，運動量差多少？'],
+      trap: '這是電腦合成的資料，不是真實調查，報告時一定要說。Blood Pressure 是 "126/83" 這樣的文字，要用 separate() 拆成兩欄；BMI Category 同時有 Normal 和 Normal Weight；Sleep Disorder 的 None 可能被讀成缺值。' },
+    { n: 'Students Performance in Exams', zh: '學生考試成績', u: 'spscientist/students-performance-in-exams', by: 'spscientist', tag: '生活', lv: '入門', size: '1,000 列 · 8 欄',
+      what: '每一列是一位學生：性別、族群、父母的教育程度、午餐類型、有沒有上考前準備課程，以及數學、閱讀、寫作三科成績。',
+      q: ['上過考前準備課程的學生，成績高多少？', '三科成績之間的相關有多強？', '父母的教育程度和成績有什麼關係？'],
+      trap: '這是虛構的練習資料，不是真實的學生。欄位名稱有空格和斜線（例如 math score、race/ethnicity），要用反引號包起來，或先用 rename() 改名。' },
+    { n: 'Palmer Archipelago Penguin Data', zh: '南極企鵝', u: 'parulpandey/palmer-archipelago-antarctica-penguin-data', by: 'Parul Pandey', tag: '趣味', lv: '入門', size: '344 列 · 7 欄',
+      what: '2007 到 2009 年在南極 Palmer 群島實地測量的三種企鵝：種類、島嶼、嘴喙長度和深度、鰭長、體重、性別。這是真實的研究資料。請用 penguins_size.csv 這個檔案。',
+      q: ['三種企鵝的體重有差別嗎？', '鰭的長度可以預測體重嗎？', '嘴喙的長度和深度：全部一起看和分種類看，關係的方向一樣嗎？'],
+      trap: '有幾列缺值，sex 欄還有一個寫成 "." 的值。第三個問題會遇到很有名的現象：分組之後，關係的方向反過來了。' },
+    { n: 'Pokemon with stats', zh: '寶可夢能力值', u: 'abcsds/pokemon', by: 'Alberto Barradas', tag: '趣味', lv: '入門', size: '800 列 · 13 欄',
+      what: '800 隻寶可夢的屬性、HP、攻擊、防禦、特攻、特防、速度、世代，以及是不是傳說寶可夢。',
+      q: ['傳說寶可夢的能力總和比一般的高多少？', '攻擊和防禦是什麼關係？', '哪一種屬性的速度最快？各世代的能力值有變化嗎？'],
+      trap: 'Type 2 有將近一半是空的：那是只有一種屬性的寶可夢，不是資料錯誤。欄位名稱有空格、句點和 #。另外，這是全部的寶可夢而不是抽樣，報告時要想一想：這時候 p 值代表什麼？' },
+  ];
+  const grid = $('#dsGrid'), fil = $('#dsFilter'), cnt = $('#dsCount');
+  if (grid) {
+    let cur = '全部';
+    const draw = () => {
+      grid.innerHTML = '';
+      const list = DS.filter(d => cur === '全部' || d.tag === cur);
+      list.forEach(d => {
+        const c = el('article', 'ds');
+        const h = el('div', 'ds-h'); h.appendChild(el('b', '', d.zh)); h.appendChild(el('span', 'ds-lv lv-' + d.lv, d.lv)); c.appendChild(h);
+        c.appendChild(el('div', 'ds-en', d.n + ' · ' + d.by));
+        c.appendChild(el('div', 'ds-meta', d.tag + ' · ' + d.size));
+        c.appendChild(el('p', '', d.what));
+        c.appendChild(el('div', 'ds-k', '可以問的問題'));
+        const ul = el('ul'); d.q.forEach(q => ul.appendChild(el('li', '', q))); c.appendChild(ul);
+        const t = el('div', 'ds-trap'); t.appendChild(el('b', '', '清理的陷阱')); t.appendChild(document.createTextNode(d.trap)); c.appendChild(t);
+        const a = el('a', 'ds-go', '到 Kaggle 看這份資料 ↗'); a.href = K + d.u; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a);
+        grid.appendChild(c);
+      });
+      cnt.textContent = '顯示 ' + list.length + ' / ' + DS.length + ' 份';
+      $$('button', fil).forEach(b => b.setAttribute('aria-pressed', b.textContent === cur));
+    };
+    ['全部', '醫療與健康', '生活', '趣味'].forEach(t => { const b = el('button', '', t); b.type = 'button'; b.addEventListener('click', () => { cur = t; draw(); }); fil.appendChild(b); });
+    draw();
+  }
+
+  /* ---- 必做任務（勾選只存在這個瀏覽器） ---- */
+  const TK = [
+    ['介紹資料', '資料的來源和作者、有幾列幾欄、重要欄位的意思和單位，以及資料是怎麼收集的：真實的還是合成的。', [['本頁第 2 節', '#f2']]],
+    ['提出研究問題，並寫下預期', '提出一個這份資料回答得了的問題。分析之前，先寫下你預期會看到什麼結果。', [['p 值教室', 'pvalue.html']]],
+    ['清理資料並說明理由', '至少處理一個實際的問題：缺值、被記成 0 的缺值、寫法不一致的類別，或不合理的值。說明你的做法和理由，並報告處理前後各有幾列。', [['tidyverse 完全手冊', 'tidy.html'], ['Colab 實戰 05', 'colab.html#c5']]],
+    ['一張分組摘要表', '用 group_by() 和 summarise() 做出各組的人數，以及平均、中位數或比例。', [['tidyverse 完全手冊', 'tidy.html']]],
+    ['至少三張不同類型的圖', '一張看分布（直方圖或箱形圖）、一張比較組別、一張看兩個變項的關係。每一張圖都要用一句話說出結論。', [['ggplot2 畫室', 'ggplot.html']]],
+    ['至少一個統計檢定', '說明為什麼選這個檢定、前提是否符合；報告 p 值，並且報告效應量或信賴區間。', [['p 值教室', 'pvalue.html']]],
+    ['AI 使用紀錄', '展示至少一個你實際使用的 prompt；指出至少一個 AI 寫錯、或你修改過的地方，並說明你是怎麼發現的。', [['AI 入門', 'ai.html'], ['Colab 實戰', 'colab.html']]],
+    ['結論與限制', '回答任務 2 的問題，並和你原本的預期比較。說明至少兩個限制。只能說「有關聯」，不能說「造成」。', [['Colab 實戰 10', 'colab.html#c10']]],
+  ];
+  const list = $('#tkList'), tc = $('#tkCount'), KEY = 'r-final-tasks-v1';
+  if (list) {
+    let done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+    const upd = () => { const n = TK.filter((t, i) => done[i]).length; tc.textContent = '已完成 ' + n + ' / ' + TK.length; };
+    TK.forEach(([title, desc, refs], i) => {
+      const lab = el('label', 'tk'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = !!done[i];
+      cb.addEventListener('change', () => { done[i] = cb.checked; lab.classList.toggle('on', cb.checked); try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} upd(); });
+      lab.classList.toggle('on', cb.checked);
+      const body = el('div'); body.appendChild(el('b', '', '任務 ' + (i + 1) + '　' + title)); body.appendChild(el('p', '', desc));
+      const r = el('div', 'tk-ref', '複習：'); refs.forEach(([t, h], j) => { if (j) r.appendChild(document.createTextNode('、')); const a = el('a', '', t); a.href = h; r.appendChild(a); }); body.appendChild(r);
+      lab.appendChild(cb); lab.appendChild(body); list.appendChild(lab);
+    });
+    upd();
+  }
+
+  /* ---- 目錄：標出目前的章節 ---- */
+  const links = $$('#toc a[href^="#"]'), secs = links.map(a => $(a.getAttribute('href')));
+  if ('IntersectionObserver' in window && secs.length) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach((a, i) => a.setAttribute('aria-current', secs[i] === e.target)); }), { rootMargin: '-20% 0px -70% 0px' });
+    secs.forEach(s => s && io.observe(s));
+  }
+})();
+</script>
+<!-- 語音導覽：引擎 + 這一頁的講稿 -->
+<script src="tour/voice-tour.js?v=8"></script>
+<script src="tour/final.js?v=8"></script>
+</body>
+</html>

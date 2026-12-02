@@ -618,10 +618,10 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
       <li><a href="#a2"><span class="n">02</span>現代 AI 怎麼來的</a></li>
       <li><a href="#a3"><span class="n">03</span>機器怎麼「學」？</a></li>
       <li><a href="#a4"><span class="n">04</span>大型語言模型怎麼運作</a></li>
-      <li><a href="#a5"><span class="n">05</span>AI 在資料分析的角色</a></li>
-      <li><a href="#a6"><span class="n">06</span>風險與使用規範</a></li>
-      <li><a href="#a7"><span class="n">07</span>Prompt 怎麼下</a></li>
-      <li><a href="#at"><span class="n">08</span>Transformer 原理</a></li>
+      <li><a href="#at"><span class="n">05</span>Transformer 原理</a></li>
+      <li><a href="#a5"><span class="n">06</span>AI 在資料分析的角色</a></li>
+      <li><a href="#a6"><span class="n">07</span>風險與使用規範</a></li>
+      <li><a href="#a7"><span class="n">08</span>Prompt 怎麼下</a></li>
       <li><a href="#ap"><span class="n">09</span>進階 Prompt 技巧</a></li>
       <li><a href="#a8"><span class="n">10</span>小測驗</a></li>
       <li><a href="colab.html"><span class="n">→</span>下一單元：AI × Colab 實戰 ↗</a></li>
@@ -822,137 +822,16 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
     <div class="yes"><b>✓ 擅長</b><p>寫程式、解釋程式、找錯誤原因</p><p>解釋觀念、換句話說、翻譯</p><p>整理、摘要、改寫文字</p><p>提供分析方向和可能的做法</p></div>
     <div class="no"><b>✗ 要小心</b><p>精確計算：它是「猜」數字，不是「算」數字</p><p>最新消息、冷門知識：可能沒讀過或已過時</p><p>引用文獻：可能編出不存在的論文</p><p>你的資料：它沒看過，除非你給它，而且可能誤解</p></div>
   </div>
-  <div class="note link"><b>➡ 想知道它怎麼算出機率？</b>第 8 節〈<a href="#at">Transformer：語言模型的引擎</a>〉會拆開來看裡面的四個零件。</div>
+  <div class="note link"><b>➡ 想知道它怎麼算出機率？</b>下一節（第 5 節）〈<a href="#at">Transformer：語言模型的引擎</a>〉會拆開來看裡面的四個零件。</div>
   <div class="note tip"><b>🔑 資料分析的黃金守則</b><b style="display:inline">讓 AI 寫程式，讓程式算數字。</b>不要叫 AI「直接告訴我平均是多少」，而是請它寫程式，你執行程式得到真正的結果。現在很多 AI 工具（包括 Colab 的 Gemini）可以自己執行程式，這比只靠「猜」可靠得多，但結果一樣要你自己看過。</div>
 </section>
 
-<!-- ============ 05 ============ -->
-<section class="ch" id="a5">
-  <div class="ch-h"><span class="num">05</span><h2>AI 在資料分析的角色<small>它是副駕駛，方向盤在你手上</small></h2></div>
-  <p>把 AI 想成一位<b>反應很快、懂很多程式、但偶爾粗心又不會說「我不知道」的助理</b>。它可以大幅加快你的速度，但研究問題由你決定，結論也要由你負責。下面把一份資料分析的每一步拆開來看：</p>
-  <div class="tblwrap"><table class="cmp nw1 role">
-    <tr><th>分析步驟</th><th>👤 你負責</th><th>🤖 AI 可以幫忙</th><th>⚠ 要小心</th></tr>
-    <tr><td><b>1. 提出問題</b></td><td>決定要回答什麼問題、為什麼重要</td><td>把模糊的想法整理成可以分析的問題、建議可以看哪些變數</td><td>問題不清楚，後面全部白做</td></tr>
-    <tr><td><b>2. 取得資料</b></td><td>確認來源可靠、可以合法使用、符合倫理</td><td>寫讀檔、下載的程式；解釋檔案格式</td><td>病人資料不能隨便貼給 AI（第 6 節）</td></tr>
-    <tr><td><b>3. 清理資料</b></td><td>決定缺值、異常值怎麼處理，並寫下理由</td><td>寫清理程式；列出幾種處理方式的優缺點</td><td>AI 可能不聲不響地刪掉資料、補值</td></tr>
-    <tr><td><b>4. 探索資料</b></td><td>看結果有沒有不合理的地方</td><td>快速產生摘要表、交叉表</td><td>表格數字要對得起來（例如人數加總）</td></tr>
-    <tr><td><b>5. 統計分析</b></td><td>確認方法符合資料型態和前提</td><td>建議檢定方法、寫程式、解釋輸出</td><td>選錯檢定、沒檢查前提、多重比較沒校正</td></tr>
-    <tr><td><b>6. 畫圖</b></td><td>決定圖要傳達什麼訊息</td><td>寫 ggplot2 程式、調整顏色和標籤</td><td>座標軸、單位、圖例要正確</td></tr>
-    <tr><td><b>7. 寫結論</b></td><td>為每一句話負責</td><td>草擬文字、潤飾、翻譯</td><td>編造數字、把相關說成因果、過度推論</td></tr>
-  </table></div>
-  <h3><span class="tag">5-1</span>三條使用原則</h3>
-  <div class="lede-grid">
-    <div><span class="ic">🔢</span><b>數字要能追到程式輸出</b>報告裡每一個數字，都應該能在你執行過的程式輸出中找到。AI 打的字不算。</div>
-    <div><span class="ic">🧐</span><b>看得懂才用</b>AI 給的每一行程式，你都要大概知道在做什麼。看不懂就問它：「請逐行解釋這段程式。」</div>
-    <div><span class="ic">🔁</span><b>小步前進、隨時檢查</b>一次只請它做一步，執行、看結果、確認合理，再進下一步。一次要完整份分析，錯了很難找。</div>
-  </div>
-  <div class="note"><b>🧑‍🔬 學 R 還有用嗎？</b>有，而且更重要。AI 寫得出程式，但只有看得懂程式的人才能發現它寫錯了。前面八個單元學的觀念（向量、資料框、分組統計、圖形文法、p 值），正是你檢查 AI 的工具。下一章就在 Colab 用 R 實際操作，你會看到這些觀念怎麼幫你抓出 AI 的錯。</div>
-</section>
-
-<!-- ============ 06 ============ -->
-<section class="ch" id="a6">
-  <div class="ch-h"><span class="num">06</span><h2>風險與使用規範<small>醫檢人特別要注意的事</small></h2></div>
-  <div class="tblwrap"><table class="cmp nw1">
-    <tr><th>風險</th><th>會發生什麼</th><th>怎麼做</th></tr>
-    <tr><td><b>幻覺</b></td><td>編出不存在的函式、套件、論文、數字</td><td>程式一定要實際執行；文獻要自己到 PubMed 查得到原文才能引用</td></tr>
-    <tr><td><b>個資與隱私</b></td><td>貼上的資料會傳到 AI 公司的伺服器；依服務和設定，可能被保存或拿來改進模型</td><td><b>不要</b>貼上病人姓名、病歷號、身分證字號、生日等可以認出個人的資料。用去識別化或模擬的資料，或只給 AI 欄位名稱和格式。遵守個人資料保護法、醫院規定和研究倫理（IRB）</td></tr>
-    <tr><td><b>偏誤</b></td><td>訓練資料裡的偏見會被學進去；建議的方法可能不適合你的族群或資料</td><td>想一想：這個建議適用於我的資料嗎？</td></tr>
-    <tr><td><b>學術誠信</b></td><td>把 AI 寫的內容當成自己的</td><td>依照課程或期刊規定說明你怎麼使用 AI；你要能解釋每一行程式和每一句結論</td></tr>
-    <tr><td><b>可重現性</b></td><td>同一個問題，AI 每次的回答可能不同</td><td>保存最後使用的程式碼（notebook）和重要的 prompt，讓別人能跑出一樣的結果</td></tr>
-    <tr><td><b>過度依賴</b></td><td>自己慢慢看不懂、也不會寫</td><td>先自己想，再問 AI；請 AI 解釋而不只是給答案</td></tr>
-  </table></div>
-  <div class="note warn"><b>🚫 這些資料不要直接貼給 AI</b>病人的檢驗報告、病歷、含姓名或病歷號的 Excel、還沒發表的研究資料、醫院內部文件。需要 AI 幫忙寫程式時，可以只給它「欄位名稱、每欄的型態、兩三列<b>假的</b>範例資料」，它就能寫出可以用的程式，再由你在自己的電腦上對真正的資料執行。</div>
-  <div class="vs">
-    <div class="no"><b>✗ 這樣不行</b><p>（把整份含病歷號和姓名的檢驗結果貼上）「幫我分析這些病人的血糖。」</p></div>
-    <div class="yes"><b>✓ 這樣可以</b><p>「我有一個 CSV，欄位是 id（文字）、group（control / diabetes）、glucose（數字，mg/dL）、hba1c（數字，%）。請寫 R 程式比較兩組的 glucose。範例資料：P01, control, 98, 5.4」</p></div>
-  </div>
-</section>
-
-<!-- ============ 07 ============ -->
-<section class="ch" id="a7">
-  <div class="ch-h"><span class="num">07</span><h2>Prompt 怎麼下<small>五個要素，讓 AI 第一次就聽懂</small></h2></div>
-  <p>給 AI 的指令或問題叫做 <b>prompt</b>。AI 不知道你是誰、你的資料長什麼樣、你要什麼格式；你沒說的，它就自己猜。好的 prompt 通常包含這五個要素：</p>
-  <div class="tblwrap"><table class="cmp nw1">
-    <tr><th>要素</th><th>回答的問題</th><th>例子（Titanic 分析）</th></tr>
-    <tr><td><b>角色</b></td><td>要 AI 用什麼身分回答？</td><td>你是一位資料分析助教，熟悉 R 的 tidyverse 和 ggplot2。</td></tr>
-    <tr><td><b>背景</b></td><td>你是誰？資料是什麼？做到哪裡了？</td><td>我是醫技系學生，在 Colab 分析 Titanic 資料，欄位有 Survived、Pclass、Sex、Age……，已經讀進變數 df。</td></tr>
-    <tr><td><b>任務</b></td><td>這一步具體要做什麼？</td><td>請依性別和艙等計算存活率。</td></tr>
-    <tr><td><b>格式</b></td><td>結果要長什麼樣子？</td><td>只給程式碼，加上繁體中文註解；存活率取小數 3 位。</td></tr>
-    <tr><td><b>限制</b></td><td>有什麼不要做、一定要遵守的？</td><td>不要修改 df；不要自己編造數字；圖上文字用英文。</td></tr>
-  </table></div>
-
-  <h3><span class="tag">7-1</span>好壞對照</h3>
-  <div class="vs">
-    <div class="no"><b>✗ 太模糊</b><p>「幫我分析鐵達尼號。」</p><p style="color:var(--muted);font-size:13.5px">AI 不知道你要看什麼、用什麼語言、做到多深，通常會丟給你一大段你看不懂、也不一定對的程式。</p></div>
-    <div class="yes"><b>✓ 具體</b><p>「我在 Colab 用 R，資料已讀進 df。請算出男性和女性的存活率，存活率取 3 位小數，程式加上中文註解。」</p></div>
-  </div>
-  <div class="vs">
-    <div class="no"><b>✗ 只說「錯了」</b><p>「你的程式不能跑。」</p></div>
-    <div class="yes"><b>✓ 給完整線索</b><p>「我執行這段程式（貼上）出現錯誤，完整訊息是：KeyError: 'sex'（貼上）。請說明原因並修正。」</p></div>
-  </div>
-  <div class="vs">
-    <div class="no"><b>✗ 叫它直接給數字</b><p>「Titanic 的女性存活率是多少？」</p><p style="color:var(--muted);font-size:13.5px">它可能憑記憶回答一個「差不多」的數字，不一定是你這份資料的結果。</p></div>
-    <div class="yes"><b>✓ 叫它寫程式</b><p>「請寫程式計算 df 裡女性的存活率。」然後自己執行。</p></div>
-  </div>
-
-  <h3><span class="tag">7-2</span>動手組一個 prompt</h3>
-  <p>改改看左邊的內容，右邊會組成完整的 prompt，可以直接複製到 AI 使用。</p>
-  <div class="wbox" id="pbBox">
-    <div class="wbox-h">🧰 Prompt 組合器 <small>五個要素</small><button type="button" class="copy" style="margin-left:auto">複製 prompt</button></div>
-    <div class="wbox-b pb">
-      <div>
-        <label>角色 <span>要 AI 用什麼身分回答</span><textarea id="pb_role" rows="2">你是一位資料分析助教，熟悉 R 的 tidyverse 和 ggplot2。</textarea></label>
-        <label>背景 <span>你是誰、資料是什麼、做到哪裡</span><textarea id="pb_ctx" rows="3">我是醫技系學生，正在 Google Colab 用 R 分析 Titanic 乘客資料，已經讀進變數 df，欄位有 Survived（0/1）、Pclass（1/2/3）、Sex、Age。</textarea></label>
-        <label>任務 <span>這一步要做什麼</span><textarea id="pb_task" rows="2">請計算每個艙等中，男性和女性的存活率，再畫成長條圖。</textarea></label>
-        <label>格式 <span>結果長什麼樣子</span><textarea id="pb_fmt" rows="2">程式碼加上繁體中文註解；存活率取小數 3 位。</textarea></label>
-        <label>限制 <span>不要做什麼、一定要遵守什麼</span><textarea id="pb_rule" rows="2">一律用 R 和 tidyverse；不要修改 df；圖上的文字用英文；不要自己編造數字。</textarea></label>
-        <div class="wctl2"><button type="button" class="btn" id="pbReset">恢復範例</button><button type="button" class="btn" id="pbClear">全部清空</button></div>
-      </div>
-      <div>
-        <div class="meter" id="pbMeter"></div>
-        <div class="res" id="pbRes"></div>
-        <div class="wmsg2" id="pbTip"></div>
-      </div>
-    </div>
-  </div>
-
-  <h3><span class="tag">7-3</span>更多技巧</h3>
-  <div class="tblwrap"><table class="cmp nw1">
-    <tr><th>技巧</th><th>怎麼說</th></tr>
-    <tr><td>一次一步</td><td>「這一步只要讀資料並顯示前 5 列，先不要做分析。」</td></tr>
-    <tr><td>先討論、再寫程式</td><td>「先不要寫程式，請列出缺值可以怎麼處理，以及各自的優缺點。」</td></tr>
-    <tr><td>把結果貼回去</td><td>「這是執行結果（貼上），請解釋代表什麼意思。」AI 看到真正的輸出，解釋才會準。</td></tr>
-    <tr><td>要它說明理由</td><td>「為什麼選卡方檢定而不是 t 檢定？前提是什麼？」</td></tr>
-    <tr><td>要它檢查自己</td><td>「請檢查上面的程式有沒有可能出錯的地方，例如缺值或資料型態。」</td></tr>
-    <tr><td>要它逐行解釋</td><td>「請逐行解釋這段程式在做什麼，用初學者聽得懂的話。」</td></tr>
-    <tr><td>指定語言和套件</td><td>「請用 R 的 tidyverse 和 ggplot2 改寫。」</td></tr>
-    <tr><td>重新開始</td><td>對話很長、AI 開始混亂時，開新對話，把背景（欄位、目前的程式）重新貼一次。</td></tr>
-  </table></div>
-  <figure class="svgfig">
-    <svg viewBox="0 0 760 120" role="img" aria-label="下 prompt、執行、檢查、回饋的循環">
-      <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
-      <g font-size="15" text-anchor="middle" font-weight="700">
-        <rect x="10" y="30" width="150" height="50" rx="25" fill="var(--violet-soft)" stroke="var(--violet)"/><text x="85" y="61" fill="var(--violet)">① 下 prompt</text>
-        <rect x="205" y="30" width="150" height="50" rx="25" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="280" y="61" fill="var(--accent)">② 執行程式</text>
-        <rect x="400" y="30" width="150" height="50" rx="25" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="475" y="61" fill="var(--teal)">③ 檢查結果</text>
-        <rect x="595" y="30" width="150" height="50" rx="25" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="670" y="61" fill="var(--amber)">④ 回饋修正</text>
-      </g>
-      <line x1="163" y1="55" x2="200" y2="55" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar3)"/>
-      <line x1="358" y1="55" x2="395" y2="55" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar3)"/>
-      <line x1="553" y1="55" x2="590" y2="55" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar3)"/>
-      <path d="M670 84 Q670 112 380 112 Q85 112 85 86" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar3)"/>
-      <text x="380" y="106" font-size="12.5" text-anchor="middle" fill="var(--muted)">不對就再來一輪：把錯誤訊息或不合理的結果告訴 AI</text>
-    </svg>
-  </figure>
-  <div class="note link"><b>➡ 想學更多？</b>第 9 節〈<a href="#ap">進階 Prompt 技巧</a>〉整理了 OpenAI、Anthropic、Google 三家官方文件對最新模型的建議。</div>
-</section>
-
-<!-- ============ 08 Transformer ============ -->
+<!-- ============ 05 Transformer ============ -->
 <section class="ch" id="at">
-  <div class="ch-h"><span class="num">08</span><h2>Transformer：語言模型的引擎<small>每個字都去「注意」前面的字</small></h2></div>
+  <div class="ch-h"><span class="num">05</span><h2>Transformer：語言模型的引擎<small>每個字都去「注意」前面的字</small></h2></div>
   <p>第 4 節說，大型語言模型做的事是「根據前面的文字，預測下一個 token」。那它到底是怎麼<b>算出</b>每個候選字的機率？答案是一種叫做 <b>Transformer</b> 的神經網路架構，2017 年由 Google 的研究團隊在論文〈Attention Is All You Need〉提出。GPT 這個名字的最後一個字母 T，就是 Transformer（Generative Pre-trained Transformer）。這一節不用數學，只看它的四個零件。</p>
 
-  <h3><span class="tag">8-1</span>整體流程：五個步驟，一直重複</h3>
+  <h3><span class="tag">5-1</span>整體流程：五個步驟，一直重複</h3>
   <figure class="svgfig">
     <svg viewBox="0 0 760 232" role="img" aria-label="Transformer 產生文字的五個步驟">
       <defs><marker id="arT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -988,7 +867,7 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
     </svg>
   </figure>
 
-  <h3><span class="tag">8-2</span>零件一：嵌入（embedding）──把字變成數字</h3>
+  <h3><span class="tag">5-2</span>零件一：嵌入（embedding）──把字變成數字</h3>
   <p>電腦只會算數字，所以每個 token 會先換成一長串數字，叫做<b>向量</b>（實際的模型裡，一個 token 是幾百到幾千個數字）。這些數字是訓練出來的，結果很有意思：<b>意思相近的字，向量也會很接近</b>。把它想成一張地圖，每個字在地圖上有一個座標：</p>
   <figure class="svgfig">
     <svg viewBox="0 0 760 230" role="img" aria-label="意思相近的詞在向量空間中聚在一起的示意圖">
@@ -1012,7 +891,7 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
   </figure>
   <p>另外還要加上<b>位置資訊</b>。Transformer 是同時看所有 token 的，如果不告訴它順序，「狗咬人」和「人咬狗」在它眼中會是同一包字。所以每個 token 的向量裡，還會混入「我是第幾個」的訊號。</p>
 
-  <h3><span class="tag">8-3</span>零件二：自注意力（self-attention）──每個字去問前面的字</h3>
+  <h3><span class="tag">5-3</span>零件二：自注意力（self-attention）──每個字去問前面的字</h3>
   <p>一個字的意思，要看上下文才知道。「他」是誰？「高」是什麼東西高？<b>注意力</b>機制讓每個 token 回頭看前面所有的 token，決定「要從誰那裡拿多少資訊」，再把拿到的資訊混進自己的向量。點點看下面有底線的字：</p>
   <div class="wbox" id="attBox">
     <div class="wbox-h">🔦 這個字在注意誰？ <small>示範用的數字，不是真實模型的輸出</small></div>
@@ -1025,11 +904,11 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
   <p>可以把它想成「提問和配對」：每個 token 提出一個問題（例如「他」問：前面有誰是人？），前面每個 token 身上都有一張標籤（「病人」的標籤寫著：我是人、是這句話的主角）。問題和標籤越合，分數越高；分數換算成<b>加起來等於 100% 的權重</b>，再依權重把大家的資訊混合起來。這些問題和標籤怎麼產生，都是訓練時學到的，沒有人手動規定。</p>
   <div class="note"><b>兩個重點</b>① <b>只能往前看</b>：GPT 這類模型在產生文字時，每個 token 只能注意自己和它前面的 token，後面的字還沒寫出來，看不到。<br>② <b>多頭注意力</b>：同一層裡有很多組注意力同時在運作，每一組關心的關係可以不同，例如有的看「代名詞指的是誰」，有的看「形容詞在形容誰」，最後再把結果合併。</div>
 
-  <h3><span class="tag">8-4</span>零件三和四：前饋網路，然後疊很多層</h3>
+  <h3><span class="tag">5-4</span>零件三和四：前饋網路，然後疊很多層</h3>
   <p>注意力負責「從別的字蒐集資訊」，接著<b>前饋網路</b>（feed-forward network）負責「消化」：它對每個 token 的向量各自再做一次運算，把蒐集到的資訊加工成更有用的表示。<b>注意力＋前饋網路</b>算一層，現代的大型語言模型會把這樣的層疊上幾十層甚至更多。每經過一層，每個 token 的向量就更了解整段文字一點；最後一層的輸出，會換算成「下一個 token 是每個候選字的機率」，也就是第 4 節看到的那張長條圖。</p>
   <p>這些層裡面所有可以調整的數字，合起來就是模型的<b>參數</b>，數量從幾十億到上千億以上。第 3 節說的「訓練」，就是讓模型讀大量文字、一次次預測下一個 token，猜錯了就微調這些參數。</p>
 
-  <h3><span class="tag">8-5</span>為什麼是 Transformer 勝出？</h3>
+  <h3><span class="tag">5-5</span>為什麼是 Transformer 勝出？</h3>
   <div class="tblwrap"><table class="cmp nw1">
     <tr><th></th><th>以前的做法（RNN）</th><th>Transformer</th></tr>
     <tr><td><b>怎麼讀</b></td><td>一個字接一個字，照順序讀</td><td>所有 token 同時處理，可以大量平行運算，正好適合 GPU</td></tr>
@@ -1038,7 +917,7 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
   </table></div>
   <p>同樣的架構後來也用在文字以外的資料：影像、語音，甚至蛋白質。預測蛋白質結構的 AlphaFold 2，核心也大量使用注意力機制。</p>
 
-  <h3><span class="tag">8-6</span>懂了原理，很多現象就說得通</h3>
+  <h3><span class="tag">5-6</span>懂了原理，很多現象就說得通</h3>
   <div class="tblwrap"><table class="cmp nw1">
     <tr><th>你觀察到的現象</th><th>原理上的原因</th></tr>
     <tr><td>一次能讀的內容有上限</td><td>每個 token 都要和前面所有 token 算注意力，文字越長，運算量增加得越快，所以上下文長度有限。</td></tr>
@@ -1047,13 +926,134 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
     <tr><td>不擅長精確計算</td><td>它是在預測數字「看起來像什麼」，不是真的在做加減乘除。</td></tr>
     <tr><td>prompt 寫得清楚，結果差很多</td><td>你寫的每一個字都會被後面每個 token 注意到，直接改變下一個字的機率。你給的線索越明確，它越不用猜。</td></tr>
   </table></div>
-  <div class="note tip"><b>🔑 一句話總結</b>Transformer 把每個字變成向量，讓每個字透過注意力向前面的字蒐集資訊，疊很多層之後，算出下一個字的機率。知道這一點，下一節的 prompt 技巧就不是背口訣，而是有道理的。</div>
+  <div class="note tip"><b>🔑 一句話總結</b>Transformer 把每個字變成向量，讓每個字透過注意力向前面的字蒐集資訊，疊很多層之後，算出下一個字的機率。知道這一點，後面第 8、9 節的 prompt 技巧就不是背口訣，而是有道理的。</div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section class="ch" id="a5">
+  <div class="ch-h"><span class="num">06</span><h2>AI 在資料分析的角色<small>它是副駕駛，方向盤在你手上</small></h2></div>
+  <p>把 AI 想成一位<b>反應很快、懂很多程式、但偶爾粗心又不會說「我不知道」的助理</b>。它可以大幅加快你的速度，但研究問題由你決定，結論也要由你負責。下面把一份資料分析的每一步拆開來看：</p>
+  <div class="tblwrap"><table class="cmp nw1 role">
+    <tr><th>分析步驟</th><th>👤 你負責</th><th>🤖 AI 可以幫忙</th><th>⚠ 要小心</th></tr>
+    <tr><td><b>1. 提出問題</b></td><td>決定要回答什麼問題、為什麼重要</td><td>把模糊的想法整理成可以分析的問題、建議可以看哪些變數</td><td>問題不清楚，後面全部白做</td></tr>
+    <tr><td><b>2. 取得資料</b></td><td>確認來源可靠、可以合法使用、符合倫理</td><td>寫讀檔、下載的程式；解釋檔案格式</td><td>病人資料不能隨便貼給 AI（第 7 節）</td></tr>
+    <tr><td><b>3. 清理資料</b></td><td>決定缺值、異常值怎麼處理，並寫下理由</td><td>寫清理程式；列出幾種處理方式的優缺點</td><td>AI 可能不聲不響地刪掉資料、補值</td></tr>
+    <tr><td><b>4. 探索資料</b></td><td>看結果有沒有不合理的地方</td><td>快速產生摘要表、交叉表</td><td>表格數字要對得起來（例如人數加總）</td></tr>
+    <tr><td><b>5. 統計分析</b></td><td>確認方法符合資料型態和前提</td><td>建議檢定方法、寫程式、解釋輸出</td><td>選錯檢定、沒檢查前提、多重比較沒校正</td></tr>
+    <tr><td><b>6. 畫圖</b></td><td>決定圖要傳達什麼訊息</td><td>寫 ggplot2 程式、調整顏色和標籤</td><td>座標軸、單位、圖例要正確</td></tr>
+    <tr><td><b>7. 寫結論</b></td><td>為每一句話負責</td><td>草擬文字、潤飾、翻譯</td><td>編造數字、把相關說成因果、過度推論</td></tr>
+  </table></div>
+  <h3><span class="tag">6-1</span>三條使用原則</h3>
+  <div class="lede-grid">
+    <div><span class="ic">🔢</span><b>數字要能追到程式輸出</b>報告裡每一個數字，都應該能在你執行過的程式輸出中找到。AI 打的字不算。</div>
+    <div><span class="ic">🧐</span><b>看得懂才用</b>AI 給的每一行程式，你都要大概知道在做什麼。看不懂就問它：「請逐行解釋這段程式。」</div>
+    <div><span class="ic">🔁</span><b>小步前進、隨時檢查</b>一次只請它做一步，執行、看結果、確認合理，再進下一步。一次要完整份分析，錯了很難找。</div>
+  </div>
+  <div class="note"><b>🧑‍🔬 學 R 還有用嗎？</b>有，而且更重要。AI 寫得出程式，但只有看得懂程式的人才能發現它寫錯了。前面八個單元學的觀念（向量、資料框、分組統計、圖形文法、p 值），正是你檢查 AI 的工具。下一章就在 Colab 用 R 實際操作，你會看到這些觀念怎麼幫你抓出 AI 的錯。</div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section class="ch" id="a6">
+  <div class="ch-h"><span class="num">07</span><h2>風險與使用規範<small>醫檢人特別要注意的事</small></h2></div>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th>風險</th><th>會發生什麼</th><th>怎麼做</th></tr>
+    <tr><td><b>幻覺</b></td><td>編出不存在的函式、套件、論文、數字</td><td>程式一定要實際執行；文獻要自己到 PubMed 查得到原文才能引用</td></tr>
+    <tr><td><b>個資與隱私</b></td><td>貼上的資料會傳到 AI 公司的伺服器；依服務和設定，可能被保存或拿來改進模型</td><td><b>不要</b>貼上病人姓名、病歷號、身分證字號、生日等可以認出個人的資料。用去識別化或模擬的資料，或只給 AI 欄位名稱和格式。遵守個人資料保護法、醫院規定和研究倫理（IRB）</td></tr>
+    <tr><td><b>偏誤</b></td><td>訓練資料裡的偏見會被學進去；建議的方法可能不適合你的族群或資料</td><td>想一想：這個建議適用於我的資料嗎？</td></tr>
+    <tr><td><b>學術誠信</b></td><td>把 AI 寫的內容當成自己的</td><td>依照課程或期刊規定說明你怎麼使用 AI；你要能解釋每一行程式和每一句結論</td></tr>
+    <tr><td><b>可重現性</b></td><td>同一個問題，AI 每次的回答可能不同</td><td>保存最後使用的程式碼（notebook）和重要的 prompt，讓別人能跑出一樣的結果</td></tr>
+    <tr><td><b>過度依賴</b></td><td>自己慢慢看不懂、也不會寫</td><td>先自己想，再問 AI；請 AI 解釋而不只是給答案</td></tr>
+  </table></div>
+  <div class="note warn"><b>🚫 這些資料不要直接貼給 AI</b>病人的檢驗報告、病歷、含姓名或病歷號的 Excel、還沒發表的研究資料、醫院內部文件。需要 AI 幫忙寫程式時，可以只給它「欄位名稱、每欄的型態、兩三列<b>假的</b>範例資料」，它就能寫出可以用的程式，再由你在自己的電腦上對真正的資料執行。</div>
+  <div class="vs">
+    <div class="no"><b>✗ 這樣不行</b><p>（把整份含病歷號和姓名的檢驗結果貼上）「幫我分析這些病人的血糖。」</p></div>
+    <div class="yes"><b>✓ 這樣可以</b><p>「我有一個 CSV，欄位是 id（文字）、group（control / diabetes）、glucose（數字，mg/dL）、hba1c（數字，%）。請寫 R 程式比較兩組的 glucose。範例資料：P01, control, 98, 5.4」</p></div>
+  </div>
+</section>
+
+<!-- ============ 08 ============ -->
+<section class="ch" id="a7">
+  <div class="ch-h"><span class="num">08</span><h2>Prompt 怎麼下<small>五個要素，讓 AI 第一次就聽懂</small></h2></div>
+  <p>給 AI 的指令或問題叫做 <b>prompt</b>。AI 不知道你是誰、你的資料長什麼樣、你要什麼格式；你沒說的，它就自己猜。好的 prompt 通常包含這五個要素：</p>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th>要素</th><th>回答的問題</th><th>例子（Titanic 分析）</th></tr>
+    <tr><td><b>角色</b></td><td>要 AI 用什麼身分回答？</td><td>你是一位資料分析助教，熟悉 R 的 tidyverse 和 ggplot2。</td></tr>
+    <tr><td><b>背景</b></td><td>你是誰？資料是什麼？做到哪裡了？</td><td>我是醫技系學生，在 Colab 分析 Titanic 資料，欄位有 Survived、Pclass、Sex、Age……，已經讀進變數 df。</td></tr>
+    <tr><td><b>任務</b></td><td>這一步具體要做什麼？</td><td>請依性別和艙等計算存活率。</td></tr>
+    <tr><td><b>格式</b></td><td>結果要長什麼樣子？</td><td>只給程式碼，加上繁體中文註解；存活率取小數 3 位。</td></tr>
+    <tr><td><b>限制</b></td><td>有什麼不要做、一定要遵守的？</td><td>不要修改 df；不要自己編造數字；圖上文字用英文。</td></tr>
+  </table></div>
+
+  <h3><span class="tag">8-1</span>好壞對照</h3>
+  <div class="vs">
+    <div class="no"><b>✗ 太模糊</b><p>「幫我分析鐵達尼號。」</p><p style="color:var(--muted);font-size:13.5px">AI 不知道你要看什麼、用什麼語言、做到多深，通常會丟給你一大段你看不懂、也不一定對的程式。</p></div>
+    <div class="yes"><b>✓ 具體</b><p>「我在 Colab 用 R，資料已讀進 df。請算出男性和女性的存活率，存活率取 3 位小數，程式加上中文註解。」</p></div>
+  </div>
+  <div class="vs">
+    <div class="no"><b>✗ 只說「錯了」</b><p>「你的程式不能跑。」</p></div>
+    <div class="yes"><b>✓ 給完整線索</b><p>「我執行這段程式（貼上）出現錯誤，完整訊息是：KeyError: 'sex'（貼上）。請說明原因並修正。」</p></div>
+  </div>
+  <div class="vs">
+    <div class="no"><b>✗ 叫它直接給數字</b><p>「Titanic 的女性存活率是多少？」</p><p style="color:var(--muted);font-size:13.5px">它可能憑記憶回答一個「差不多」的數字，不一定是你這份資料的結果。</p></div>
+    <div class="yes"><b>✓ 叫它寫程式</b><p>「請寫程式計算 df 裡女性的存活率。」然後自己執行。</p></div>
+  </div>
+
+  <h3><span class="tag">8-2</span>動手組一個 prompt</h3>
+  <p>改改看左邊的內容，右邊會組成完整的 prompt，可以直接複製到 AI 使用。</p>
+  <div class="wbox" id="pbBox">
+    <div class="wbox-h">🧰 Prompt 組合器 <small>五個要素</small><button type="button" class="copy" style="margin-left:auto">複製 prompt</button></div>
+    <div class="wbox-b pb">
+      <div>
+        <label>角色 <span>要 AI 用什麼身分回答</span><textarea id="pb_role" rows="2">你是一位資料分析助教，熟悉 R 的 tidyverse 和 ggplot2。</textarea></label>
+        <label>背景 <span>你是誰、資料是什麼、做到哪裡</span><textarea id="pb_ctx" rows="3">我是醫技系學生，正在 Google Colab 用 R 分析 Titanic 乘客資料，已經讀進變數 df，欄位有 Survived（0/1）、Pclass（1/2/3）、Sex、Age。</textarea></label>
+        <label>任務 <span>這一步要做什麼</span><textarea id="pb_task" rows="2">請計算每個艙等中，男性和女性的存活率，再畫成長條圖。</textarea></label>
+        <label>格式 <span>結果長什麼樣子</span><textarea id="pb_fmt" rows="2">程式碼加上繁體中文註解；存活率取小數 3 位。</textarea></label>
+        <label>限制 <span>不要做什麼、一定要遵守什麼</span><textarea id="pb_rule" rows="2">一律用 R 和 tidyverse；不要修改 df；圖上的文字用英文；不要自己編造數字。</textarea></label>
+        <div class="wctl2"><button type="button" class="btn" id="pbReset">恢復範例</button><button type="button" class="btn" id="pbClear">全部清空</button></div>
+      </div>
+      <div>
+        <div class="meter" id="pbMeter"></div>
+        <div class="res" id="pbRes"></div>
+        <div class="wmsg2" id="pbTip"></div>
+      </div>
+    </div>
+  </div>
+
+  <h3><span class="tag">8-3</span>更多技巧</h3>
+  <div class="tblwrap"><table class="cmp nw1">
+    <tr><th>技巧</th><th>怎麼說</th></tr>
+    <tr><td>一次一步</td><td>「這一步只要讀資料並顯示前 5 列，先不要做分析。」</td></tr>
+    <tr><td>先討論、再寫程式</td><td>「先不要寫程式，請列出缺值可以怎麼處理，以及各自的優缺點。」</td></tr>
+    <tr><td>把結果貼回去</td><td>「這是執行結果（貼上），請解釋代表什麼意思。」AI 看到真正的輸出，解釋才會準。</td></tr>
+    <tr><td>要它說明理由</td><td>「為什麼選卡方檢定而不是 t 檢定？前提是什麼？」</td></tr>
+    <tr><td>要它檢查自己</td><td>「請檢查上面的程式有沒有可能出錯的地方，例如缺值或資料型態。」</td></tr>
+    <tr><td>要它逐行解釋</td><td>「請逐行解釋這段程式在做什麼，用初學者聽得懂的話。」</td></tr>
+    <tr><td>指定語言和套件</td><td>「請用 R 的 tidyverse 和 ggplot2 改寫。」</td></tr>
+    <tr><td>重新開始</td><td>對話很長、AI 開始混亂時，開新對話，把背景（欄位、目前的程式）重新貼一次。</td></tr>
+  </table></div>
+  <figure class="svgfig">
+    <svg viewBox="0 0 760 120" role="img" aria-label="下 prompt、執行、檢查、回饋的循環">
+      <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <g font-size="15" text-anchor="middle" font-weight="700">
+        <rect x="10" y="30" width="150" height="50" rx="25" fill="var(--violet-soft)" stroke="var(--violet)"/><text x="85" y="61" fill="var(--violet)">① 下 prompt</text>
+        <rect x="205" y="30" width="150" height="50" rx="25" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="280" y="61" fill="var(--accent)">② 執行程式</text>
+        <rect x="400" y="30" width="150" height="50" rx="25" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="475" y="61" fill="var(--teal)">③ 檢查結果</text>
+        <rect x="595" y="30" width="150" height="50" rx="25" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="670" y="61" fill="var(--amber)">④ 回饋修正</text>
+      </g>
+      <line x1="163" y1="55" x2="200" y2="55" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar3)"/>
+      <line x1="358" y1="55" x2="395" y2="55" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar3)"/>
+      <line x1="553" y1="55" x2="590" y2="55" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar3)"/>
+      <path d="M670 84 Q670 112 380 112 Q85 112 85 86" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar3)"/>
+      <text x="380" y="106" font-size="12.5" text-anchor="middle" fill="var(--muted)">不對就再來一輪：把錯誤訊息或不合理的結果告訴 AI</text>
+    </svg>
+  </figure>
+  <div class="note link"><b>➡ 想學更多？</b>第 9 節〈<a href="#ap">進階 Prompt 技巧</a>〉整理了 OpenAI、Anthropic、Google 三家官方文件對最新模型的建議。</div>
 </section>
 
 <!-- ============ 09 進階 Prompt ============ -->
 <section class="ch" id="ap">
   <div class="ch-h"><span class="num">09</span><h2>進階 Prompt 技巧<small>2026 年底，三家官方文件的最新建議</small></h2></div>
-  <p>第 7 節的五個要素是基礎。這一節整理 <b>OpenAI、Anthropic、Google</b> 三家公司寫給最新模型的官方提示指南（2026 年 12 月查閱，來源列在本節最後）。模型更新得很快，細節一定會再變，但下面這些原則三家的說法大致一致。表格裡的 <span class="srcb o">O</span><span class="srcb a">A</span><span class="srcb g">G</span> 表示這一條出自哪一家的文件。</p>
+  <p>第 8 節的五個要素是基礎。這一節整理 <b>OpenAI、Anthropic、Google</b> 三家公司寫給最新模型的官方提示指南（2026 年 12 月查閱，來源列在本節最後）。模型更新得很快，細節一定會再變，但下面這些原則三家的說法大致一致。表格裡的 <span class="srcb o">O</span><span class="srcb a">A</span><span class="srcb g">G</span> 表示這一條出自哪一家的文件。</p>
 
   <h3><span class="tag">9-1</span>觀念更新：從「背咒語」到「把話說清楚」</h3>
   <p>幾年前流行的一些寫法，在現在的模型上已經沒有必要，有些甚至會讓結果變差：</p>
@@ -1097,7 +1097,7 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
   </div>
 
   <h3><span class="tag">9-4</span>脈絡工程（context engineering）：重點從「怎麼說」變成「給它看什麼」</h3>
-  <p>2025 年之後，業界開始用<b>脈絡工程</b>這個詞。<b>脈絡</b>（context）是模型這一次回答時看得到的所有內容：系統設定、整段對話、你貼的檔案、它搜尋和執行程式得到的結果。Anthropic 的說法是，模型的注意力是一份<b>有限的預算</b>：塞進去的東西越多，它對每一部分的掌握就越差，這個現象叫做 context rot（脈絡腐化）。這和 8-6 講的原理是同一件事。所以重點不是給得多，而是給得準：</p>
+  <p>2025 年之後，業界開始用<b>脈絡工程</b>這個詞。<b>脈絡</b>（context）是模型這一次回答時看得到的所有內容：系統設定、整段對話、你貼的檔案、它搜尋和執行程式得到的結果。Anthropic 的說法是，模型的注意力是一份<b>有限的預算</b>：塞進去的東西越多，它對每一部分的掌握就越差，這個現象叫做 context rot（脈絡腐化）。這和 5-6 講的原理是同一件事。所以重點不是給得多，而是給得準：</p>
   <div class="tblwrap"><table class="cmp nw1">
     <tr><th>做法</th><th>在課堂上怎麼用</th></tr>
     <tr><td><b>只給相關的內容</b></td><td>問一張圖的問題，就貼畫那張圖的程式和錯誤訊息，不用貼整份筆記本。</td></tr>
@@ -1115,7 +1115,7 @@ html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
     <tr><td><b>不確定時怎麼辦</b></td><td>「小地方可以自己做合理的假設，但要在最後列出你假設了什麼。」</td><td><span class="srcb o">O</span></td></tr>
     <tr><td><b>做完要驗證並回報</b></td><td>「每一段程式都要實際執行；最後列出你做了什麼、哪些地方需要我檢查。」</td><td><span class="srcb o">O</span><span class="srcb a">A</span></td></tr>
   </table></div>
-  <div class="note warn"><b>⚠ 技巧不能取代檢查</b>prompt 寫得再好，只是讓 AI 比較不容易錯，不代表它不會錯。第 5 節的三條原則仍然有效：數字要能追到程式的輸出、看得懂才用、小步前進隨時檢查。病人資料不貼給 AI 的規定，也不會因為 prompt 寫得好而改變。</div>
+  <div class="note warn"><b>⚠ 技巧不能取代檢查</b>prompt 寫得再好，只是讓 AI 比較不容易錯，不代表它不會錯。第 6 節的三條原則仍然有效：數字要能追到程式的輸出、看得懂才用、小步前進隨時檢查。病人資料不貼給 AI 的規定，也不會因為 prompt 寫得好而改變。</div>
 
   <h3><span class="tag">9-6</span>資料來源</h3>
   <ul class="srclist">
@@ -1420,6 +1420,6 @@ document.addEventListener('click', async e => {
 })();
 </script>
 <script src="tour/voice-tour.js?v=6"></script>
-<script src="tour/ai.js?v=8"></script>
+<script src="tour/ai.js?v=9"></script>
 </body>
 </html>
